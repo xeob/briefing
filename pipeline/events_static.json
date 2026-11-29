@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
@@ -75,6 +75,15 @@
   "2026-11-27|prelim wholesale inventories": {
    "0.7": "m/m",
    "0.5": "m/m"
+  },
+  "2026-12-01|construction spending": {
+   "0.8": "m/m"
+  },
+  "2026-12-03|factory orders": {
+   "0.4": "m/m"
+  },
+  "2026-12-04|average hourly earnings": {
+   "0.3": "m/m"
   }
  },
  "events": [
