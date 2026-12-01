@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-01 06:40",
+ "generated_kst": "2026-12-02 06:41",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
   {
@@ -22,7 +22,7 @@
    "date": "2026-12-02",
    "symbol": "BMO",
    "name_ko": "몬트리올은행",
-   "cap_b": 109.9,
+   "cap_b": 110.5,
    "tier": "대형주",
    "eps_forecast": "$2.66"
   },
@@ -30,7 +30,7 @@
    "date": "2026-12-02",
    "symbol": "BNS",
    "name_ko": "노바스코샤은행",
-   "cap_b": 103.6,
+   "cap_b": 103.8,
    "tier": "대형주",
    "eps_forecast": "$1.54"
   },
@@ -38,15 +38,23 @@
    "date": "2026-12-02",
    "symbol": "CRM",
    "name_ko": "세일즈포스",
-   "cap_b": 163.1,
+   "cap_b": 159.3,
    "tier": "대형주",
    "eps_forecast": "$2.41"
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "SNOW",
+   "name_ko": "Snowflake Inc.",
+   "cap_b": 102.7,
+   "tier": "대형주",
+   "eps_forecast": "($0.32)"
   },
   {
    "date": "2026-12-03",
    "symbol": "RY",
    "name_ko": "캐나다왕립은행",
-   "cap_b": 259.9,
+   "cap_b": 260.5,
    "tier": "메가캡",
    "eps_forecast": "$2.94"
   },
@@ -54,7 +62,7 @@
    "date": "2026-12-03",
    "symbol": "TD",
    "name_ko": "토론토도미니언",
-   "cap_b": 190.2,
+   "cap_b": 189.5,
    "tier": "대형주",
    "eps_forecast": "$1.76"
   },
@@ -62,9 +70,17 @@
    "date": "2026-12-08",
    "symbol": "LULU",
    "name_ko": "룰루레몬",
-   "cap_b": 11.4,
+   "cap_b": 10.7,
    "tier": "가늠자",
    "eps_forecast": "$0.98"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "AVGO",
+   "name_ko": "브로드컴",
+   "cap_b": 1548.1,
+   "tier": "반도체",
+   "eps_forecast": "$3.45"
   }
  ]
 }

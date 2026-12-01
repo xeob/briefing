@@ -1,15 +1,9 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
  "ff_variants": {
-  "2026-11-10|core cpi": {
-   "0.2": "m/m"
-  },
-  "2026-11-10|cpi": {
-   "0.3": "m/m"
-  },
   "2026-11-13|core ppi": {
    "0.3": "m/m"
   },
@@ -86,29 +80,6 @@
  },
  "events": [
   {
-   "date": "2026-12-02",
-   "time": "00:00",
-   "title": "연준 보먼 발언",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "보먼"
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "time": "00:00",
-   "title": "ISM 제조업 PMI",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "ISM",
-    "제조업"
-   ]
-  },
-  {
    "date": "2026-12-03",
    "time": "22:30",
    "title": "신규 실업수당청구",
@@ -181,6 +152,18 @@
    ]
   },
   {
+   "date": "2026-12-08",
+   "time": "01:00",
+   "title": "NY연은 기대인플레",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "기대인플레",
+    "연은"
+   ]
+  },
+  {
    "date": "2026-12-10",
    "time": "04:00",
    "title": "FOMC",
@@ -204,6 +187,18 @@
    "keywords": [
     "CPI",
     "소비자물가"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "time": "22:30",
+   "title": "신규 실업수당청구",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "실업수당",
+    "신규 실업"
    ]
   }
  ]
