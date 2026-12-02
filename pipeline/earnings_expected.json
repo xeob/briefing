@@ -1,15 +1,7 @@
 {
- "generated_kst": "2026-12-02 06:41",
+ "generated_kst": "2026-12-03 06:41",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-01",
-   "symbol": "BHP",
-   "name_ko": "BHP Group Limited",
-   "cap_b": 186.2,
-   "tier": "대형주",
-   "eps_forecast": ""
-  },
   {
    "date": "2026-12-01",
    "symbol": "MRVL",
@@ -54,7 +46,7 @@
    "date": "2026-12-03",
    "symbol": "RY",
    "name_ko": "캐나다왕립은행",
-   "cap_b": 260.5,
+   "cap_b": 256.8,
    "tier": "메가캡",
    "eps_forecast": "$2.94"
   },
@@ -62,15 +54,23 @@
    "date": "2026-12-03",
    "symbol": "TD",
    "name_ko": "토론토도미니언",
-   "cap_b": 189.5,
+   "cap_b": 188.3,
    "tier": "대형주",
    "eps_forecast": "$1.76"
   },
   {
    "date": "2026-12-08",
+   "symbol": "BHP",
+   "name_ko": "BHP Group Limited",
+   "cap_b": 188.3,
+   "tier": "대형주",
+   "eps_forecast": ""
+  },
+  {
+   "date": "2026-12-08",
    "symbol": "LULU",
    "name_ko": "룰루레몬",
-   "cap_b": 10.7,
+   "cap_b": 11.0,
    "tier": "가늠자",
    "eps_forecast": "$0.98"
   },
@@ -78,9 +78,17 @@
    "date": "2026-12-09",
    "symbol": "AVGO",
    "name_ko": "브로드컴",
-   "cap_b": 1548.1,
+   "cap_b": 1631.9,
    "tier": "반도체",
    "eps_forecast": "$3.45"
+  },
+  {
+   "date": "2026-12-10",
+   "symbol": "COST",
+   "name_ko": "코스트코",
+   "cap_b": 477.3,
+   "tier": "메가캡",
+   "eps_forecast": "$4.89"
   }
  ]
 }
