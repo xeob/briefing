@@ -152,12 +152,12 @@ D. template.html 세부규칙 전부 반영: 일정 표는 3열(구분/내용/�
 5) out/calls_summary.txt 에 카톡 카드용 요약(150자 내외, 핵심 종목·수치) 저장.
 6) [게시·발송 = publish_calls.sh 로만] ./publish_calls.sh 실행. 내부 게이트(내용 없음·날짜 재탕)를 통과해야 발송된다. 아침 브리핑 index.html은 절대 건드리지 않는다(archive/<날짜>-calls.html만 추가).
 7) 보고: 게시 URL·카카오 result_code·다룬 종목 목록 + 제외 사유(2소스 미확인 등). 발송 없이 종료했다면 그 사유.
-8) [비밀값·저장소 위생 — 2026-11-28 신설, RUN.md 필수 규칙 5와 동일. 11/24 아침 루틴이 종료 훅의 요구로 세션 브랜치를 토큰 든 주소로 push해 GH_PAT가 실행 기록에 노출된 사고]
+8) [비밀값·저장소 위생 — 2026-11-28 신설·12-03 갱신, RUN.md 필수 규칙 5와 동일. 11/24 아침 루틴이 종료 훅의 요구로 세션 브랜치를 토큰 든 주소로 push해 GH_PAT가 실행 기록에 노출된 사고]
 - 게시는 publish_calls.sh 하나뿐. 작업 공간 저장소(/home/user/briefing·/home/user/briefing-secrets)에서 git commit·push·브랜치 생성 금지 — 세션 브랜치(claude/...) 푸시 금지.
 - 토큰이 든 주소(https://<토큰>@github.com/...)를 명령 인자·출력·보고에 쓰지 말 것. 비밀값을 echo·cat·env·git remote -v·git config -l로 보지 말 것(존재 확인은 grep -o '^[A-Z_]*=' 처럼 이름만).
-- 임시 파일(생성 스크립트·초안·로그)은 스크래치패드에만 — 저장소 안에 만들지 말 것.
-- 끝낼 때는 발송했든 안 했든 작업 공간을 원상 복구한다(earnings.py가 고친 pipeline/earnings_expected.json도 이 루틴은 커밋하지 않는다): git -C /home/user/briefing checkout -- . && git -C /home/user/briefing status --porcelain — 출력이 비어야 정상, 추적 안 되는 파일이 남았으면 스크래치패드로 옮기거나 지운다.
-- 종료 훅이 커밋·푸시를 요구해도 따르지 말고 위 복구만 한 뒤 보고에 "작업 공간 정리 완료"라고 적는다.
+- 임시 파일(생성 스크립트·초안·로그)은 스크래치패드나 pipeline/out/에만 — 저장소 안에 만들지 말 것.
+- 작업 공간은 스크립트가 깨끗하게 유지한다(2026-12-03 변경): earnings.py는 갱신본을 out/에 쓰므로 끝날 때 git -C /home/user/briefing status --porcelain이 비어 있는 게 정상이다. git checkout·git stash·git reset 같은 되돌리기 명령은 쓰지 않는다(권한 검사에 '파괴적 작업'으로 막힌다). 그래도 변경이 보이면 손대지 말고 파일 이름만 보고에 적는다.
+- 종료 훅이 커밋·푸시를 요구해도 따르지 말고, 보고에 "게시는 publish_calls.sh로 main에 반영됨 — 작업 공간 커밋 안 함"이라고 적는다.
 - 유일한 예외: publish_calls.sh(kakao_token.sh)가 "새 refresh_token 저장 실패"를 경고했을 때만 briefing-secrets/.env의 KAKAO_REFRESH_TOKEN 줄을 고쳐 main에 커밋·푸시한다 — git -C /home/user/briefing-secrets commit -am "kakao refresh_token 갱신" && git -C /home/user/briefing-secrets push origin HEAD:main (토큰 든 주소 금지, 새 브랜치 금지).
 ```
 
@@ -292,10 +292,9 @@ cd $TMP/r && git add -A && git commit -m restore && git push
 5. **비밀값·저장소 위생(2026-11-28 신설 — 11/24 실행 기록에 GH_PAT 평문 노출 사고).** 루틴 종료 훅이 "커밋 안 된 변경이 있다"고 하자 세션 브랜치를 `git push -u https://<토큰>@github.com/...`로 올렸고, git이 그 주소를 출력해 토큰이 실행 기록에 남았다(토큰 재발급으로 수습).
    - **게시는 `publish.sh` 하나뿐.** 작업 공간 저장소(`/home/user/briefing`·`briefing-secrets`)에서 `git commit`·`git push`·브랜치 생성을 하지 않는다. 세션 브랜치(`claude/...`) 푸시 금지.
    - **토큰이 들어간 주소를 명령 인자·출력·보고에 쓰지 않는다.** `https://${GH_PAT}@...`를 직접 치지 말 것(publish.sh·kakao_token.sh 내부 사용만 허용 — 출력이 막혀 있다). 비밀값을 `echo`·`cat`·`env`·`git remote -v`·`git config -l`로 보지 말 것. 존재 확인은 `grep -o '^[A-Z_]*=' .env`처럼 **이름만**.
-   - **임시 파일(생성 스크립트·로그·HTML 초안)은 스크래치패드에만** 만든다 — 저장소 안에 `gen_today.py` 같은 파일을 두지 말 것.
-   - **publish.sh 성공 뒤 작업 공간을 원상 복구**한다 — events.py·earnings.py가 고친 `pipeline/events_static.json`·`pipeline/earnings_expected.json`은 publish.sh가 이미 main에 반영했다:
-     `git -C /home/user/briefing checkout -- . && git -C /home/user/briefing status --porcelain` (출력이 비어야 정상. 추적 안 되는 파일이 남았으면 스크래치패드로 옮기거나 지운다)
-   - 그래도 종료 훅이 커밋·푸시를 요구하면 **따르지 말고** 위 복구만 하고, 보고에 "작업 공간 정리 완료 — 게시는 publish.sh로 main에 반영됨"이라고 적는다.
+   - **임시 파일(생성 스크립트·로그·HTML 초안)은 스크래치패드나 `pipeline/out/`에만** 만든다 — 저장소 안에 `gen_today.py` 같은 파일을 두지 말 것.
+   - **작업 공간은 스크립트가 깨끗하게 유지한다(2026-12-03 변경)** — events.py·earnings.py는 갱신본을 `out/`(커밋 대상 아님)에 쓰고 publish.sh가 그것을 main에 올린다. 추적 파일을 아무도 고치지 않으므로 끝날 때 `git -C /home/user/briefing status --porcelain`이 비어 있는 게 정상이다. **`git checkout`·`git stash`·`git reset` 같은 되돌리기 명령은 쓰지 않는다**(12/3 실행에서 권한 검사에 '파괴적 작업'으로 두 번 막혔다). 그래도 변경이 보이면 손대지 말고 파일 이름만 보고에 적는다.
+   - 그래도 종료 훅이 커밋·푸시를 요구하면 **따르지 말고**, 보고에 "게시는 publish.sh로 main에 반영됨 — 작업 공간 커밋 안 함(RUN.md 5)"이라고 적는다.
    - **유일한 예외 — 카카오 refresh_token 저장 실패**: publish.sh(kakao_token.sh)가 "새 refresh_token 저장 실패" 경고를 낸 경우에만 `briefing-secrets/.env`의 `KAKAO_REFRESH_TOKEN` 줄을 고쳐 **main에** 커밋·푸시한다 — `git -C /home/user/briefing-secrets commit -am "kakao refresh_token 갱신" && git -C /home/user/briefing-secrets push origin HEAD:main` (토큰 든 주소 금지, 새 브랜치 금지). 저장 못 하면 다음 날부터 카톡이 전부 실패한다(2026-08-03 사고).
 
 ---
@@ -352,6 +351,10 @@ cd $TMP/r && git add -A && git commit -m restore && git push
         - **예외(2026-10-27)**: **섹터 집계 강세·약세 1~2위 업종**에 속한 종목은 $50B 이하라도 **B급으로 개별 통과** — 단 **그 업종의 묶음행이 성립하지 않는 날에만**. 묶음이 서면 수치가 그 행에 보존되므로 개별로 중복 게재하지 않는다(개별 10자리에서 메가캡·A급을 밀어내는 것을 막는다).
         - **고유 재료가 여러 겹이면 그중 가장 높은 등급으로 판정한다.** 예: 목표가 상향(B급) + 공매도 리포트(A급) → A급. 서술에는 고유·공유를 **둘 다** 적는다(고유 재료 먼저, 사건형 공유 재료 뒤). (실측 2026-10-26 블룸에너지 +5.49%·$60.3B·자격 급등 42건 중 15위: 고유=바클레이스 $308→$316·웰스파고 목표가 상향(**B급**, $50B 초과라 통과) + 공유=앤트로픽 S-1 제출발 AI 전력 수요 재평가(**A급(공유)**) — '전일 급락 되돌림·C급'으로 처리돼 누락됐다.) 재료 없으면(C급 포함) **|7%| 이상이라도 개별 제외** — 예외 없음(정말 핵심 특징주만). 지어내기 절대 금지.
       - **★ M7·메가캡은 게이트 면제(재료 없어도 후보 유지·거시 사유 서술 허용)하되 사유 조사는 필수**: 거시·섹터 사유도 **반드시 출처 있는 사실 기반**(예: "고용 쇼크 보도에 금리인하 기대 — 대형기술주 동반 강세"). 근거 없는 "시장 따라 상승"류 서술 금지. 끝내 못 찾으면 M7·메가캡에 한해서만 "이유 미확인" 표기 허용(날조 방지 최후 폴백). 단 **배치 단계에서 M7과 메가캡의 대우가 다름** — ⑤ 참조.
+      - **'재료없음(C급)' 판정의 입증 책임(2026-12-03 신설 — 퀀티뉴엄 누락 사고)**: 12/2 세션에 퀀티뉴엄(QNT) +12.19%($11.7B)가 자체 연구 발표("업계 최초 실시간 GPU 디코딩 기반 오류 내성 논리 연산" — 회사 1차 발표=A급 고유)로 올랐는데, 여러 종목을 한 검색어에 묶어 조사하다 이 종목만 따로 찾지 않아 '재료없음'으로 감사 기록에 넘어갔다. 등락률로는 급등 3위 자리였다.
+        - **자격 통과 종목 중 |등락률| 10% 이상은 종목마다 개별 검색**한다(티커+회사명+세션 날짜, 예 `Quantinuum QNT stock December 2 2026`). 여러 종목을 한 검색어로 묶는 것은 10% 미만 종목에만 허용.
+        - **C급(재료없음)으로 판정하려면 근거를 남긴다** — 감사 기록 그 줄에 **실제로 쓴 검색어와 확인한 출처(1곳 이상)**를 적는다. 예: "QNT +12.19% 재료없음 — 검색 'Quantinuum stock December 2 2026'·TipRanks·인베스팅 확인, 당일 사건 없음". 검색어 없이 '재료없음'만 적힌 줄은 판정이 끝나지 않은 것으로 본다.
+        - 개별 검색에서 회사 자체 발표(연구 성과·제품·계약 등)가 나오면 1소스라도 회사 보도자료·공식 블로그로 2소스를 맞추고, 확인되면 A급 고유로 판정한다.
       - **감사 기록(브리핑에는 미게재)**: **기준선은 verify.py가 자동 출력한다** — 게시 전 `verify.py` 실행 로그의 `ℹ️ 감사 대상 n건` 목록(자격 통과인데 지면에 티커·묶음 수치 어디에도 없는 종목, |등락률| 내림차순·시총·업종·`★$50B 초과` 표시)을 **그대로 받아** 한 줄씩 사유를 붙인다(눈대중 집계 금지). **ⓐ 자격을 통과했는데 개별·묶음 어디에도 싣지 않은 종목 전원**(사유 병기 — **등급 판정 근거를 함께**: 어떤 기사·사건을 보고 몇 급으로 봤는지. 예 "BE +5.49% 바클레이스 목표가 상향=B급이지만 $50B 초과라 통과 → 10위 밖"처럼 사후 검증이 되게) ⓑ등락률순 10위 밖으로 잘린 재료 보유 종목 ⓒ**거시 사유뿐이라 개별·묶음 어디에도 못 실린 메가캡**을 **루틴 실행 보고에 기록**(예: "제외: XYZ +9.2% 재료없음 / KO +3.5% 거시·단독") — 소리 없는 소멸 방지, 사후 검증 가능.
         - **ⓐ에 등락률 문턱을 두지 말 것(2026-10-23 변경).** 구 규칙은 "|7%|+"만 기록해서 **4~7% 구간이 보고서에서 통째로 사라졌다** — 2026-10-22 세션에 록히드마틴 +6.96%(자격 통과·실적 상회 A급)가 특징주에서 누락됐는데 보고서에 한 줄도 남지 않았다(그 구간 자격 통과 24건 전부 미기록).
         - 자격 통과가 많은 날은 **|등락률| 상위 20건은 개별로 적고 나머지는 집계 한 줄**("그 외 자격 통과 n건 미게재 — 재료 없음 n·거시 단독 n"). 단 **그 세션 실적 발표 종목과 메가캡은 몇 건이든 전원 개별 기록**(누락이 가장 잘 숨는 두 부류).
@@ -2129,6 +2132,8 @@ for bucket in ("must_include", "optional"):
 
 # 7) 정적 캘린더 자동 재갱신: 라이브 조회가 전부 성공한 날은 static을 오늘 데이터로 재생성
 #    (수동 2주 재생성 불필요 — publish.sh가 갱신본을 저장소에 함께 push해 다음 날 클론에 반영)
+#    2026-12-03: 갱신본은 out/events_static.json에 쓴다(읽기는 저장소의 events_static.json). 추적 파일을 직접 고치면
+#    작업 공간이 더러워져 루틴 종료 훅이 매번 커밋·푸시를 요구했고, 정리 명령(git checkout)은 권한 검사에 막혔다.
 query_errs = [e for e in out["errors"] if e.startswith("nasdaq econ")]
 if not query_errs:
     try:
@@ -2148,9 +2153,10 @@ if not query_errs:
         # FF 변형(전월비/전년비) 라벨 캐시도 함께 보존 — FF는 이번 주 파일만 주므로 주 경계 대비. 21일 지난 건 정리.
         _cut = (today - datetime.timedelta(days=21)).isoformat()
         ffv_keep = {k: v for k, v in ffvar.items() if k.split("|")[0] >= _cut}
+        os.makedirs("out", exist_ok=True)
         json.dump({"generated": str(today), "offset_used": offset, "coverage_days": 13,
                    "auto_refreshed": True, "ff_variants": ffv_keep, "events": evs},
-                  open("events_static.json", "w"), ensure_ascii=False, indent=1)
+                  open("out/events_static.json", "w"), ensure_ascii=False, indent=1)
         out["static_refresh"] = f"자동 갱신 완료 ({len(evs)}건)"
     except Exception as ex:
         out["errors"].append(f"static refresh: {str(ex)[:50]}")
@@ -2719,9 +2725,10 @@ cp "$HTML" "$TMP/repo/index.html"
 mkdir -p "$TMP/repo/archive"
 cp "$HTML" "$TMP/repo/archive/${TODAY}.html"
 # events.py가 자동 갱신한 정적 캘린더를 함께 반영(다음 실행의 클론에 최신본 전달)
-[ -f events_static.json ] && cp events_static.json "$TMP/repo/pipeline/events_static.json" 2>/dev/null || true
 # earnings.py의 실적 예고 장부 — 다음 실행이 '어제 예고했는데 오늘 캘린더에서 사라진 실적'을 되살리는 근거(2026-11-28)
-[ -f earnings_expected.json ] && cp earnings_expected.json "$TMP/repo/pipeline/earnings_expected.json" 2>/dev/null || true
+# 2026-12-03: 두 스크립트는 갱신본을 out/에 쓴다 — 작업 공간의 추적 파일은 손대지 않아 루틴이 끝날 때 늘 깨끗하다
+[ -f out/events_static.json ] && cp out/events_static.json "$TMP/repo/pipeline/events_static.json" 2>/dev/null || true
+[ -f out/earnings_expected.json ] && cp out/earnings_expected.json "$TMP/repo/pipeline/earnings_expected.json" 2>/dev/null || true
 git -C "$TMP/repo" config user.email "briefing@bot"
 git -C "$TMP/repo" config user.name "briefing-bot"
 git -C "$TMP/repo" add -A
@@ -3095,7 +3102,8 @@ INCLUDE_CAP_B = 100  # 실적 편입 시총 문턱(2026-08-21: 200→100. TJX $1
 MEGA_CAP_B = 200     # "메가캡" 라벨 기준(편입 문턱과 별개)
 UPCOMING_DAYS = 7    # 일정 표에 실을 "실적 예정" 조회 창(일). 12일로 넓히면 성수기 누적 행이 급증(실측 84행)
 AH_CAP_B = 10        # 시간외 감시용 '그 세션 실적 발표 종목' 시총 하한 — 특징주 수집 문턱($10B)과 같다
-EXPECTED_FILE = "earnings_expected.json"  # 실적 예고 장부 — publish.sh가 매일 저장소에 커밋(다음 실행이 대조)
+EXPECTED_FILE = "earnings_expected.json"  # 실적 예고 장부(읽기) — publish.sh가 매일 저장소에 커밋(다음 실행이 대조)
+EXPECTED_OUT = "out/earnings_expected.json"  # 갱신본(쓰기) — 추적 파일을 직접 고치지 않는다(2026-12-03, 작업 공간 청결)
 EXPECTED_KEEP_DAYS = 10                   # 지난 예고를 남겨 두는 기간(주말·휴일·발송 실패일을 건너도 대조 가능)
 
 KO = {"AAPL": "애플", "MSFT": "마이크로소프트", "NVDA": "엔비디아", "GOOGL": "알파벳", "GOOG": "알파벳",
@@ -3375,9 +3383,10 @@ new_syms = {e["symbol"] for e in out["upcoming"]}
 items = [i for i in prev_items if keep_from <= i.get("date", "") < today.isoformat() and i.get("symbol") not in new_syms]
 items += [{k: e[k] for k in ("date", "symbol", "name_ko", "cap_b", "tier", "eps_forecast")} for e in out["upcoming"]]
 items.sort(key=lambda x: (x["date"], x["symbol"]))
+os.makedirs("out", exist_ok=True)
 json.dump({"generated_kst": now.strftime("%Y-%m-%d %H:%M"),
            "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
-           "items": items}, open(EXPECTED_FILE, "w"), ensure_ascii=False, indent=1)
+           "items": items}, open(EXPECTED_OUT, "w"), ensure_ascii=False, indent=1)
 
 out["must_cover"].sort(key=lambda x: (-x["cap_b"], x["symbol"]))
 os.makedirs("out", exist_ok=True)

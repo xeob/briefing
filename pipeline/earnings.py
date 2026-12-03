@@ -29,7 +29,8 @@ INCLUDE_CAP_B = 100  # 실적 편입 시총 문턱(2026-08-21: 200→100. TJX $1
 MEGA_CAP_B = 200     # "메가캡" 라벨 기준(편입 문턱과 별개)
 UPCOMING_DAYS = 7    # 일정 표에 실을 "실적 예정" 조회 창(일). 12일로 넓히면 성수기 누적 행이 급증(실측 84행)
 AH_CAP_B = 10        # 시간외 감시용 '그 세션 실적 발표 종목' 시총 하한 — 특징주 수집 문턱($10B)과 같다
-EXPECTED_FILE = "earnings_expected.json"  # 실적 예고 장부 — publish.sh가 매일 저장소에 커밋(다음 실행이 대조)
+EXPECTED_FILE = "earnings_expected.json"  # 실적 예고 장부(읽기) — publish.sh가 매일 저장소에 커밋(다음 실행이 대조)
+EXPECTED_OUT = "out/earnings_expected.json"  # 갱신본(쓰기) — 추적 파일을 직접 고치지 않는다(2026-12-03, 작업 공간 청결)
 EXPECTED_KEEP_DAYS = 10                   # 지난 예고를 남겨 두는 기간(주말·휴일·발송 실패일을 건너도 대조 가능)
 
 KO = {"AAPL": "애플", "MSFT": "마이크로소프트", "NVDA": "엔비디아", "GOOGL": "알파벳", "GOOG": "알파벳",
@@ -309,9 +310,10 @@ new_syms = {e["symbol"] for e in out["upcoming"]}
 items = [i for i in prev_items if keep_from <= i.get("date", "") < today.isoformat() and i.get("symbol") not in new_syms]
 items += [{k: e[k] for k in ("date", "symbol", "name_ko", "cap_b", "tier", "eps_forecast")} for e in out["upcoming"]]
 items.sort(key=lambda x: (x["date"], x["symbol"]))
+os.makedirs("out", exist_ok=True)
 json.dump({"generated_kst": now.strftime("%Y-%m-%d %H:%M"),
            "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
-           "items": items}, open(EXPECTED_FILE, "w"), ensure_ascii=False, indent=1)
+           "items": items}, open(EXPECTED_OUT, "w"), ensure_ascii=False, indent=1)
 
 out["must_cover"].sort(key=lambda x: (-x["cap_b"], x["symbol"]))
 os.makedirs("out", exist_ok=True)

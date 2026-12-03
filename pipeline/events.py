@@ -385,6 +385,8 @@ for bucket in ("must_include", "optional"):
 
 # 7) 정적 캘린더 자동 재갱신: 라이브 조회가 전부 성공한 날은 static을 오늘 데이터로 재생성
 #    (수동 2주 재생성 불필요 — publish.sh가 갱신본을 저장소에 함께 push해 다음 날 클론에 반영)
+#    2026-12-03: 갱신본은 out/events_static.json에 쓴다(읽기는 저장소의 events_static.json). 추적 파일을 직접 고치면
+#    작업 공간이 더러워져 루틴 종료 훅이 매번 커밋·푸시를 요구했고, 정리 명령(git checkout)은 권한 검사에 막혔다.
 query_errs = [e for e in out["errors"] if e.startswith("nasdaq econ")]
 if not query_errs:
     try:
@@ -404,9 +406,10 @@ if not query_errs:
         # FF 변형(전월비/전년비) 라벨 캐시도 함께 보존 — FF는 이번 주 파일만 주므로 주 경계 대비. 21일 지난 건 정리.
         _cut = (today - datetime.timedelta(days=21)).isoformat()
         ffv_keep = {k: v for k, v in ffvar.items() if k.split("|")[0] >= _cut}
+        os.makedirs("out", exist_ok=True)
         json.dump({"generated": str(today), "offset_used": offset, "coverage_days": 13,
                    "auto_refreshed": True, "ff_variants": ffv_keep, "events": evs},
-                  open("events_static.json", "w"), ensure_ascii=False, indent=1)
+                  open("out/events_static.json", "w"), ensure_ascii=False, indent=1)
         out["static_refresh"] = f"자동 갱신 완료 ({len(evs)}건)"
     except Exception as ex:
         out["errors"].append(f"static refresh: {str(ex)[:50]}")
