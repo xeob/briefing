@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-03 06:41",
+ "generated_kst": "2026-12-04 06:39",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
   {
@@ -62,7 +62,7 @@
    "date": "2026-12-08",
    "symbol": "BHP",
    "name_ko": "BHP Group Limited",
-   "cap_b": 188.3,
+   "cap_b": 189.4,
    "tier": "대형주",
    "eps_forecast": ""
   },
@@ -78,7 +78,7 @@
    "date": "2026-12-09",
    "symbol": "AVGO",
    "name_ko": "브로드컴",
-   "cap_b": 1631.9,
+   "cap_b": 1624.8,
    "tier": "반도체",
    "eps_forecast": "$3.45"
   },
@@ -86,7 +86,7 @@
    "date": "2026-12-10",
    "symbol": "COST",
    "name_ko": "코스트코",
-   "cap_b": 477.3,
+   "cap_b": 483.1,
    "tier": "메가캡",
    "eps_forecast": "$4.89"
   }
