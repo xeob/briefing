@@ -96,119 +96,237 @@ def live_megacaps():
 # 업종 집계용 라벨 맵 (2026-10-23 신설) — 섹터 파트를 '서술 판단'에서 '데이터'로 옮기기 위한 분류.
 #   나스닥 기본 섹터(11개)는 쓸 수 없다: 방산이 industrials에 묻혀 2026-10-22 세션엔 industrials가 '약세'로
 #   집계됐지만 방산 중위는 +1.6%(지수 −1.21% 대비 +2.8%p)로 역행 강세였다. 브리핑이 쓰는 라벨 단위가 필요하다.
-#   맵에 없는 종목은 집계에 참여하지 않는다(라벨 추가는 한 줄). 시총 $10B+ 수집분만 대상.
+#   맵에 없는 종목은 집계에 참여하지 않는다(라벨 추가는 한 줄).
+# 2026-12-04 전면 재편(12/3 사고: 양자 +16.7%·보안 +12.2%가 섹터 파트에서 통째로 빠짐 — 보안주가 '소프트웨어·AI'
+#   59종목에 섞여 +0.47%로 상쇄, 양자 업종 부재, 양자 소형주는 $10B 수집 문턱 밖). 60세션 시뮬레이션 후 사용자 확정:
+#   신설 사이버보안·양자컴퓨팅·IT·비즈니스서비스·금융데이터·신용평가·태양광·재생에너지·원전·채굴·AI호스팅 /
+#   분할 인터넷·플랫폼(전자상거래·광고소셜·미디어·여행레저)·방산(우주)·의료(기기·관리의료)·가상자산(채굴 분리) /
+#   상장폐지·인수 34종목 삭제·티커 변경 9종목 교체. 검토 문서: ~/Downloads/claude/업종맵 검토/
 SECTOR_GROUPS = {
- "반도체·메모리": ["NVDA", "AMD", "MU", "AVGO", "QCOM", "TXN", "ADI", "INTC", "MRVL", "SNDK", "STX", "WDC",
-                "TSM", "ARM", "NXPI", "ON", "SWKS", "MCHP", "LSCC", "CRUS", "AMKR", "UMC", "ASX", "SMCI",
-                "GFS", "RMBS", "SKHY", "ALAB", "CRDO",
-            "SMTC", "TSEM", "CBRS", "WOLF", "POWI", "SITM", "ALGM", "DIOD", "SLAB", "MPWR", "QRVO"],
- "반도체장비": ["AMAT", "LRCX", "KLAC", "ASML", "TER", "ENTG", "MKSI", "ONTO", "ACMR", "AEIS", "COHU",
-             "NVMI", "CAMT", "FORM", "VECO", "KLIC", "IPGP",
-            "CDNS", "SNPS", "ASMLF", "AEHR", "UCTT", "ICHR", "PLAB"],
- "광통신·네트워크": ["ANET", "CIEN", "LITE", "COHR", "FN", "KEYS", "JNPR", "CSCO", "ERIC", "NOK", "VIAV",
-                 "INFN", "CALX", "EXTR", "HLIT", "MTSI",
-            "GLW", "MSI", "UI", "NTGR", "DZSI"],
- "전력기기·데이터센터설비": ["GEV", "PWR", "VRT", "ETN", "PH", "HUBB", "NVT", "EMR", "ABB", "BE", "PLUG",
-                      "TLN", "VST", "CEG", "NRG", "FIX", "MOD", "AAON", "CARR", "TT", "JCI", "INNV",
-            "GNRC", "INIO", "ROK", "IR", "DOV", "FTV", "AME", "AOS", "WCC", "SPXC", "POWL", "ATKR"],
- "소프트웨어·AI": ["MSFT", "ORCL", "CRM", "NOW", "ADBE", "PLTR", "SNOW", "DDOG", "MDB", "PANW", "CRWD",
-               "ZS", "NET", "HUBS", "TEAM", "WDAY", "INTU", "SAP", "ADSK", "FTNT", "OKTA", "GTLB", "S",
-               "CFLT", "APP", "IT", "CTSH", "ACN", "CHKP", "GDDY", "TRU", "EFX",
-            "ROP", "TYL", "PTC", "ANSS", "MANH", "DT", "ESTC", "PCTY", "PAYC", "VEEV", "TWLO", "ZM", "DOCU", "BOX", "NTNX", "PSTG", "SMAR", "FROG", "AI", "BBAI", "SOUN",
-            "SAIL", "RBRK", "TENB", "QLYS", "CYBR", "VRNS"],
- "인터넷·플랫폼": ["GOOGL", "META", "AMZN", "NFLX", "SPOT", "UBER", "ABNB", "DASH", "BKNG", "PINS", "SNAP",
-               "RDDT", "SHOP", "SE", "BABA", "PDD", "JD", "MELI", "TCOM", "EBAY", "ETSY", "CPNG", "TRI",
-            "DIS", "CMCSA", "WBD", "PARA", "LYV", "MTCH", "YELP", "ZG", "TRIP", "EXPE", "MAR", "HLT", "RCL", "CCL", "NCLH", "DKNG", "FLUT",
-            "CART", "BSP"],
- "방산": ["LMT", "RTX", "NOC", "GD", "LHX", "HII", "LDOS", "BWXT", "CW", "AVAV", "KTOS", "TXT", "RKLB",
-            "SPCX", "LUNR", "ASTS", "PL", "VSAT"],
- "항공우주부품": ["HWM", "TDG", "HEI", "MOG-A", "DCO",
-            "BA", "GE", "SPR", "HXL", "WWD",
-            "ERJ"],
- "항공사": ["DAL", "UAL", "AAL", "LUV", "ALK", "SKYW", "RYAAY", "CPA", "VLRS"],
- "은행": ["JPM", "BAC", "WFC", "C", "GS", "MS", "USB", "PNC", "TFC", "COF", "BK", "STT", "FITB", "MTB",
-        "HBAN", "RF", "KEY", "CFG", "ZION", "ALLY", "NTRS", "HSBC", "RY", "TD", "MUFG", "SAN", "BBVA",
-        "ITUB", "BAP", "BMO", "BNS", "CM",
-            "BNY", "UBS", "SMFG", "MFG", "ING", "LYG", "HDB", "IBN", "DB", "CS", "NU", "BSBR", "KB", "SHG", "WF",
-            "BBD", "BBDO", "CIB"],
- "보험": ["BRK-B", "PGR", "CB", "AIG", "MET", "PRU", "ALL", "TRV", "AFL", "HIG", "GL", "L", "CINF",
-        "WRB", "ACGL", "EG", "MKL", "AIZ", "UNM", "LNC",
-            "MRSH", "AON", "AJG", "BRO", "RYAN", "CNA", "AFG", "ORI", "RGA", "PFG"],
- "자산운용·증권": ["BLK", "BX", "KKR", "APO", "ARES", "OWL", "TPG", "CG", "BAM", "AMP", "TROW", "BEN",
-               "IVZ", "SCHW", "IBKR", "VIRT", "MKTX", "NDAQ", "CME", "ICE", "CBOE", "FRHC",
-            "BN", "MCO", "SPGI", "FI", "FIS", "GPN", "JEF", "RJF", "LPLA", "EVR", "MC", "PJT", "HLI", "STEP", "BLX",
-            "XP"],
- "에너지": ["XOM", "CVX", "COP", "EOG", "SLB", "PSX", "MPC", "VLO", "OXY", "HES", "DVN", "FANG", "HAL",
-         "BKR", "WMB", "KMI", "OKE", "TRGP", "APA", "CTRA", "EQT", "AR", "SU", "CNQ", "CVE", "SHEL",
-         "BP", "TTE", "E", "PBR", "YPF", "EC", "SSL", "VG",
-            "EQNR", "EPD", "ET", "MPLX", "PAA", "WES", "DINO", "PARR", "NFE", "FLNG", "GLNG",
-            "LNG", "FTI", "PR", "OVV", "CHRD", "MTDR", "NOV", "WFRD", "CHX", "RRC", "SWN", "GPOR"],
- "유틸리티": ["NEE", "SO", "DUK", "AEP", "D", "EXC", "SRE", "XEL", "ED", "WEC", "ES", "AWK", "PEG",
-           "EIX", "PPL", "FE", "AEE", "CMS", "DTE", "ATO", "CNP", "NI", "LNT", "EVRG", "WTRG", "AES",
-            "NGG", "PCG", "NEP", "OGE", "POR", "IDA", "BKH", "NWE", "AVA", "SWX", "SR",
-            "SBS", "ELPC", "CIG", "EBR"],
- "제약·헬스케어": ["LLY", "JNJ", "MRK", "ABBV", "PFE", "BMY", "AMGN", "GILD", "NVO", "AZN", "NVS", "SNY",
-               "GSK", "TAK", "ZTS", "VTRS", "OGN", "JAZZ", "TEVA",
-            "CTLT", "PRGO", "AMRX", "HIMS"],
- "바이오텍": ["VRTX", "REGN", "BIIB", "MRNA", "BNTX", "ALNY", "INCY", "SRPT", "NBIX", "EXEL", "RARE",
-           "CRSP", "NTLA", "BEAM", "VIR", "SMMT", "IRON", "CORT", "HALO", "UTHR", "NTRA", "TEM", "GMAB"],
- "의료기기·서비스": ["ABT", "TMO", "DHR", "SYK", "BSX", "MDT", "ISRG", "EW", "ZBH", "BDX", "BAX", "RMD",
-                "DXCM", "PODD", "ALGN", "HOLX", "STE", "WAT", "A", "IQV", "UNH", "ELV", "CI", "CVS",
-                "HUM", "CNC", "MCK", "COR", "CAH", "HCA", "EHC",
-            "SOLV", "GEHC", "PHG", "XRAY", "NVST", "TFX", "MASI", "ICUI", "CYH", "UHS", "THC", "SEM", "ACHC",
-            "OSCR"],
- "필수소비재": ["PG", "KO", "PEP", "CL", "KMB", "GIS", "K", "HSY", "STZ", "MDLZ", "KHC", "SYY", "MO",
-            "PM", "BF-B", "BF-A", "CHD", "CLX", "TAP", "KDP", "MNST", "CELH", "BUD", "DEO", "UL", "KVUE",
-            "BTI", "KOF", "FMX", "CCEP", "SAM", "POST", "FLO", "CAG", "CPB", "SJM", "HRL", "TSN", "USFD", "PFGC",
-            "ABEV"],
- "소매·유통": ["WMT", "COST", "TGT", "KR", "HD", "LOW", "TJX", "ROST", "DG", "DLTR", "BJ", "ORLY", "AZO",
-            "BBY", "ULTA", "W", "CHWY", "BURL", "TSCO", "WSM", "DKS", "LULU",
-            "MCD", "SBUX", "CMG", "YUM", "QSR", "DRI", "WEN", "TXRH", "EAT", "CAVA", "SG", "WSO", "QXO", "POOL", "GPC", "AAP"],
- "자동차": ["TSLA", "GM", "F", "STLA", "TM", "HMC", "RIVN", "LCID", "NIO", "XPEV", "LI", "APTV", "BWA",
-          "LEA", "MGA", "ALSN",
-            "RACE", "PCAR", "CMI", "AXL", "DAN", "ADNT", "GPI", "AN", "LAD", "PAG", "KMX", "CVNA"],
- "리츠·부동산": ["PLD", "AMT", "EQIX", "WELL", "SPG", "O", "PSA", "CCI", "DLR", "VTR", "AVB", "EQR",
-             "INVH", "MAA", "ESS", "ARE", "BXP", "KIM", "REG", "HST", "IRM", "SBAC", "CBRE", "CSGP",
-            "WY", "PCH", "RYN", "LAMR", "OUT", "EXR", "CUBE", "NSA", "LSI", "UDR", "CPT", "AIV", "ELS", "SUI", "AMH", "DOC", "OHI", "CTRE", "SBRA"],
- "운송·물류": ["UNP", "CSX", "NSC", "CP", "CNI", "UPS", "FDX", "ODFL", "JBHT", "XPO", "SAIA", "CHRW",
-            "EXPD", "LSTR", "MATX", "ZIM", "GXO", "R", "WERN",
-            "KNX", "HTLD", "MRTN", "SNDR", "TFII", "RXO", "FWRD", "ULH", "PTSI"],
- "금속·광업": ["BHP", "RIO", "VALE", "SCCO", "FCX", "NEM", "GOLD", "AEM", "KGC", "AU", "AGI", "CDE",
-            "HL", "MP", "AA", "X", "NUE", "STLD", "CLF", "TECK", "SID", "GGB", "ATI", "CRS",
-            "WPM", "FNV", "RGLD", "PAAS", "EXK", "FSM", "BTG", "NGD", "EQX", "IAG", "OR", "SSRM", "HBM", "ERO", "MTRN", "HAYN"],
- "주택건설": ["DHI", "LEN", "LEN-B", "PHM", "NVR", "TOL", "KBH", "TMHC", "MTH", "IBP", "BLD",
-            "BLDR", "FND", "WMS", "MAS"],
- "건설엔지니어링": ["ACM", "J", "EME", "MTZ", "DY", "STRL", "ROAD", "PRIM"],
- "건자재·시멘트": ["SHW", "VMC", "MLM", "CRH", "CX", "EXP", "SUM", "JHX", "OC", "AWI", "TREX",
-               "AZEK", "CSL", "TGLS", "MHK", "ALLE"],
- "가상자산": ["COIN", "MSTR", "HOOD", "BMNR", "CRCL", "MARA", "RIOT", "CLSK", "HUT", "CIFR", "WULF",
-           "IREN", "GLXY", "BITF", "CORZ", "STKE",
-            "BTBT", "SDIG", "APLD", "GREE", "NCTY"],
-
- "산업기계·장비": ["GGG", "CR", "MMM", "ITW", "SWK", "LECO", "NDSN", "IEX", "XYL", "FLS", "GTLS", "TKR", "RRX", "THRM"],
- "환경·위생서비스": ["WM", "RSG", "WCN", "RTO", "CWST", "VLTO", "CTAS", "ECL", "NVRI", "CLH"],
- "서버·EMS·클라우드인프라": ["SMCI2", "DELL", "HPE", "HPQ", "NTAP", "CLS", "FLEX", "SANM", "BHE", "PLXS", "CRWV", "NBIS", "APLD2", "IREN2", "DOCN", "AKAM", "FSLY"],
- "농기계·중장비": ["DE", "CAT", "AGCO", "TEX", "OSK", "ASTE", "ALG", "LNN", "CNH"],
- "통신": ["VZ", "T", "TMUS", "LUMN", "USM", "TDS", "IDT", "SATS", "VOD", "TU", "BCE", "AMX", "TEF", "TLK", "CHT", "SKM", "KT",
-            "VIV", "TIMB"],
- "소비전자·완제품": ["SONY", "GPRO", "SONO", "VZIO", "KODK", "WHR", "NWL", "HAS", "MAT", "PTON", "YETI", "SN"],
- "데이터·분석서비스": ["ADP", "PAYX", "VRSK", "FICO", "NLSN", "EXLS", "G", "CSGP2", "FDS", "MORN", "TRU2"],
+    "반도체·메모리": [
+        "ADI", "ALAB", "ALGM", "AMD", "AMKR", "ARM", "ASX", "AVGO", "CBRS", "CRDO", "CRUS", "DIOD", "GFS", "INTC",
+        "LSCC", "MCHP", "MPWR", "MRVL", "MU", "NVDA", "NXPI", "ON", "POWI", "QCOM", "QRVO", "RMBS", "SITM", "SKHY",
+        "SLAB", "SMCI", "SMTC", "SNDK", "STX", "SWKS", "TSEM", "TSM", "TXN", "UMC", "WDC", "WOLF"
+    ],
+    "반도체장비": [
+        "ACMR", "AEHR", "AEIS", "AMAT", "ASML", "ASMLF", "CAMT", "CDNS", "COHU", "ENTG", "FORM", "ICHR", "IPGP",
+        "KLAC", "KLIC", "LRCX", "MKSI", "NVMI", "ONTO", "PLAB", "SNPS", "TER", "UCTT", "VECO"
+    ],
+    "광통신·네트워크": [
+        "ANET", "CALX", "CIEN", "COHR", "CSCO", "ERIC", "EXTR", "FN", "GLW", "HLIT", "KEYS", "LITE", "MSI", "MTSI",
+        "NOK", "NTGR", "UI", "VIAV"
+    ],
+    "전력기기·데이터센터설비": [
+        "AAON", "AME", "AOS", "ATKR", "BE", "CARR", "DOV", "EMR", "ETN", "FIX", "FTV", "GEV", "GNRC", "HUBB",
+        "INIO", "INNV", "IR", "JCI", "MOD", "NRG", "NVT", "PH", "PLUG", "POWL", "PWR", "ROK", "SPXC", "TLN", "TT",
+        "VRT", "VST", "WCC"
+    ],
+    "서버·EMS·클라우드인프라": [
+        "AKAM", "BHE", "CLS", "CRWV", "DELL", "DOCN", "FLEX", "FSLY", "HPE", "HPQ", "NBIS", "NTAP", "P", "PLXS",
+        "SANM"
+    ],
+    "소프트웨어": [
+        "ADBE", "ADSK", "AI", "ANSS", "BBAI", "BOX", "CRM", "DDOG", "DOCU", "DT", "ESTC", "FROG", "GDDY", "GTLB",
+        "HUBS", "INTU", "MANH", "MDB", "MSFT", "NOW", "NTNX", "ORCL", "PLTR", "PTC", "ROP", "SAP", "SNOW", "SOUN",
+        "TEAM", "TWLO", "TYL", "VEEV", "WDAY", "ZM"
+    ],
+    "사이버보안": [
+        "CHKP", "CRWD", "CVLT", "FFIV", "FTNT", "GEN", "NET", "NTSK", "OKTA", "PANW", "QLYS", "RBRK", "RPD", "S",
+        "SAIL", "TENB", "VRNS", "ZS"
+    ],
+    "양자컴퓨팅": [
+        "ARQQ", "INFQ", "IONQ", "LAES", "QBTS", "QNT", "QUBT", "RGTI"
+    ],
+    "IT·비즈니스서비스": [
+        "ACN", "ADP", "BR", "CDW", "CTSH", "DXC", "EPAM", "EXLS", "G", "GIB", "IBM", "INFY", "IT", "KD", "PAYC",
+        "PAYX", "PCTY", "WIT"
+    ],
+    "금융데이터·신용평가": [
+        "EFX", "FDS", "FICO", "MCO", "MORN", "MSCI", "SPGI", "TRI", "TRU", "VRSK"
+    ],
+    "전자상거래·생활플랫폼": [
+        "AMZN", "BABA", "CART", "CPNG", "DASH", "EBAY", "ETSY", "JD", "MELI", "PDD", "SE", "SHOP", "UBER"
+    ],
+    "광고·소셜·검색": [
+        "APP", "GOOGL", "META", "MTCH", "PINS", "RDDT", "SNAP", "TTD", "YELP", "ZG"
+    ],
+    "미디어·엔터": [
+        "CHTR", "CMCSA", "DIS", "EA", "FOXA", "LYV", "NFLX", "NWSA", "PARA", "RBLX", "ROKU", "SIRI", "SPOT", "TKO",
+        "TTWO", "WBD", "WMG"
+    ],
+    "여행·레저": [
+        "ABNB", "BKNG", "CCL", "DKNG", "EXPE", "FLUT", "HLT", "LVS", "MAR", "MGM", "NCLH", "RCL", "TCOM", "TRIP",
+        "WYNN"
+    ],
+    "방산": [
+        "AVAV", "BWXT", "CW", "GD", "HII", "KTOS", "LDOS", "LHX", "LMT", "NOC", "RTX", "TXT"
+    ],
+    "우주": [
+        "ASTS", "GSAT", "IRDM", "LUNR", "PL", "RKLB", "SATS", "SPCX", "VSAT"
+    ],
+    "항공우주부품": [
+        "AER", "BA", "DCO", "EMBJ", "FTAI", "GE", "HEI", "HWM", "HXL", "MOG-A", "TDG", "WWD"
+    ],
+    "항공사": [
+        "AAL", "ALK", "CPA", "DAL", "LUV", "RYAAY", "SKYW", "UAL", "VLRS"
+    ],
+    "은행": [
+        "ALLY", "BAC", "BAP", "BBD", "BBDO", "BBVA", "BMO", "BNS", "BNY", "BSBR", "C", "CFG", "CIB", "CM", "COF",
+        "DB", "FITB", "GS", "HBAN", "HDB", "HSBC", "IBN", "ING", "ITUB", "JPM", "KB", "KEY", "LYG", "MFG", "MS",
+        "MTB", "MUFG", "NTRS", "NU", "PNC", "RF", "RY", "SAN", "SHG", "SMFG", "STT", "TD", "TFC", "UBS", "USB",
+        "WF", "WFC", "ZION"
+    ],
+    "보험": [
+        "ACGL", "AFG", "AFL", "AIG", "AIZ", "AJG", "ALL", "AON", "BRK-B", "BRO", "CB", "CINF", "CNA", "EG", "GL",
+        "HIG", "L", "LNC", "MET", "MKL", "MRSH", "ORI", "PFG", "PGR", "PRU", "RGA", "RYAN", "TRV", "UNM", "WRB"
+    ],
+    "자산운용·증권": [
+        "AMP", "APO", "ARES", "BAM", "BEN", "BLK", "BLX", "BN", "BX", "CBOE", "CG", "CME", "EVR", "FIS", "FISV",
+        "FRHC", "GPN", "HLI", "IBKR", "ICE", "IVZ", "JEF", "KKR", "LPLA", "MC", "MKTX", "NDAQ", "OWL", "PJT", "RJF",
+        "SCHW", "STEP", "TPG", "TROW", "VIRT", "XP"
+    ],
+    "가상자산": [
+        "BLSH", "BMNR", "BTBT", "COIN", "CRCL", "ETOR", "FIGR", "GLXY", "HOOD", "MSTR", "NCTY", "SBET", "STKE"
+    ],
+    "채굴·AI호스팅": [
+        "APLD", "BTDR", "CIFR", "CLSK", "CORZ", "HUT", "IREN", "KEEL", "MARA", "RIOT", "WULF"
+    ],
+    "에너지": [
+        "APA", "AR", "BKR", "BP", "CHRD", "CNQ", "COP", "CVE", "CVX", "DINO", "DVN", "E", "EC", "EOG", "EPD",
+        "EQNR", "EQT", "ET", "EXE", "FANG", "FLNG", "FTI", "GLNG", "GPOR", "HAL", "KMI", "LNG", "MPC", "MPLX",
+        "MTDR", "NFE", "NOV", "OKE", "OVV", "OXY", "PAA", "PARR", "PBR", "PR", "PSX", "RRC", "SHEL", "SLB", "SSL",
+        "SU", "TRGP", "TTE", "VG", "VLO", "WES", "WFRD", "WMB", "XOM", "YPF"
+    ],
+    "유틸리티": [
+        "AEE", "AEP", "AES", "ATO", "AVA", "AWK", "BKH", "CIG", "CMS", "CNP", "D", "DTE", "DUK", "ED", "EIX",
+        "ELPC", "ES", "EVRG", "EXC", "FE", "IDA", "LNT", "NEE", "NGG", "NI", "NWE", "OGE", "PCG", "PEG", "POR",
+        "PPL", "SBS", "SO", "SR", "SRE", "SWX", "WEC", "WTRG", "XEL", "XIFR"
+    ],
+    "태양광": [
+        "ARRY", "CSIQ", "ENPH", "FSLR", "JKS", "NXT", "RUN", "SEDG", "SHLS"
+    ],
+    "재생에너지": [
+        "BEP", "BEPC", "CWEN", "ENLT", "EOSE", "FLNC", "ORA"
+    ],
+    "원전": [
+        "CCJ", "CEG", "DNN", "LEU", "NNE", "NXE", "OKLO", "SMR", "UEC", "UUUU"
+    ],
+    "제약·헬스케어": [
+        "ABBV", "AMGN", "AMRX", "AZN", "BMY", "GILD", "GSK", "HIMS", "JAZZ", "JNJ", "LLY", "MRK", "NVO", "NVS",
+        "OGN", "PFE", "PRGO", "SNY", "TAK", "TEVA", "VTRS", "ZTS"
+    ],
+    "바이오텍": [
+        "ALNY", "BEAM", "BIIB", "BNTX", "CORT", "CRSP", "EXEL", "GMAB", "HALO", "INCY", "IRON", "MRNA", "NBIX",
+        "NTLA", "NTRA", "RARE", "REGN", "SMMT", "SRPT", "TEM", "UTHR", "VIR", "VRTX"
+    ],
+    "의료기기·도구": [
+        "A", "ABT", "ALGN", "BAX", "BDX", "BSX", "DHR", "DXCM", "EW", "GEHC", "ICUI", "IQV", "ISRG", "MDT", "NVST",
+        "PHG", "PODD", "RMD", "SOLV", "STE", "SYK", "TFX", "TMO", "WAT", "XRAY", "ZBH"
+    ],
+    "관리의료·병원·유통": [
+        "ACHC", "CAH", "CI", "CNC", "COR", "CVS", "CYH", "EHC", "ELV", "HCA", "HUM", "MCK", "MOH", "OSCR", "THC",
+        "UHS", "UNH"
+    ],
+    "필수소비재": [
+        "ABEV", "BF-A", "BF-B", "BTI", "BUD", "CAG", "CCEP", "CELH", "CHD", "CL", "CLX", "CPB", "DEO", "FLO", "FMX",
+        "GIS", "HRL", "HSY", "KDP", "KHC", "KMB", "KO", "KOF", "KVUE", "MDLZ", "MNST", "MO", "PEP", "PFGC", "PG",
+        "PM", "POST", "SAM", "SJM", "STZ", "SYY", "TAP", "TSN", "UL", "USFD"
+    ],
+    "소매·유통": [
+        "AAP", "AZO", "BBY", "BJ", "BURL", "CAVA", "CHWY", "CMG", "COST", "DG", "DKS", "DLTR", "DRI", "EAT", "GPC",
+        "HD", "KR", "LOW", "LULU", "MCD", "ORLY", "POOL", "QSR", "QXO", "ROST", "SBUX", "SG", "TGT", "TJX", "TSCO",
+        "TXRH", "ULTA", "W", "WEN", "WMT", "WSM", "WSO", "YUM"
+    ],
+    "자동차": [
+        "ADNT", "ALSN", "AN", "APTV", "BWA", "CMI", "CVNA", "DAN", "DCH", "F", "GM", "GPI", "HMC", "KMX", "LAD",
+        "LCID", "LEA", "LI", "MGA", "NIO", "PAG", "PCAR", "RACE", "RIVN", "STLA", "TM", "TSLA", "XPEV"
+    ],
+    "리츠·부동산": [
+        "AIV", "AMH", "AMT", "ARE", "AVB", "BXP", "CBRE", "CCI", "CPT", "CSGP", "CTRE", "CUBE", "DLR", "DOC", "ELS",
+        "EQIX", "EQR", "ESS", "EXR", "HST", "INVH", "IRM", "KIM", "LAMR", "MAA", "O", "OHI", "OUT", "PLD", "PSA",
+        "REG", "RYN", "SBAC", "SBRA", "SPG", "SUI", "UDR", "VTR", "WELL", "WY"
+    ],
+    "운송·물류": [
+        "CHRW", "CNI", "CP", "CSX", "EXPD", "FDX", "FWRD", "GXO", "HTLD", "JBHT", "KNX", "LSTR", "MATX", "MRTN",
+        "NSC", "ODFL", "R", "RXO", "SAIA", "SNDR", "TFII", "ULH", "UNP", "UPS", "WERN", "XPO", "ZIM"
+    ],
+    "금속·광업": [
+        "AA", "AEM", "AGI", "ATI", "AU", "BHP", "BTG", "CDE", "CLF", "CRS", "EQX", "ERO", "EXK", "FCX", "FNV",
+        "FSM", "GGB", "GOLD", "HBM", "HL", "IAG", "KGC", "MP", "MTRN", "NEM", "NUE", "OR", "PAAS", "RGLD", "RIO",
+        "SCCO", "SID", "SSRM", "STLD", "TECK", "VALE", "WPM"
+    ],
+    "주택건설": [
+        "BLDR", "DHI", "FND", "IBP", "KBH", "LEN", "LEN-B", "MAS", "MTH", "NVR", "PHM", "TOL", "WMS"
+    ],
+    "건설엔지니어링": [
+        "ACM", "DY", "EME", "J", "MTZ", "PRIM", "ROAD", "STRL"
+    ],
+    "건자재·시멘트": [
+        "ALLE", "AWI", "CRH", "CSL", "CX", "EXP", "JHX", "MHK", "MLM", "OC", "SHW", "TGLS", "TREX", "VMC"
+    ],
+    "산업기계·장비": [
+        "CR", "FLS", "GGG", "IEX", "ITW", "LECO", "MMM", "NDSN", "RRX", "SWK", "THRM", "TKR", "XYL"
+    ],
+    "환경·위생서비스": [
+        "CLH", "CTAS", "CWST", "ECL", "NVRI", "RSG", "RTO", "VLTO", "WCN", "WM"
+    ],
+    "농기계·중장비": [
+        "AGCO", "ALG", "ASTE", "CAT", "CNH", "DE", "LNN", "OSK", "TEX"
+    ],
+    "통신": [
+        "AD", "AMX", "BCE", "CHT", "IDT", "KT", "LUMN", "SKM", "T", "TDS", "TIMB", "TLK", "TMUS", "TU", "VIV",
+        "VOD", "VZ"
+    ],
+    "소비전자·완제품": [
+        "GPRO", "HAS", "KODK", "MAT", "NWL", "PTON", "SN", "SONO", "SONY", "WHR", "YETI"
+    ],
 }
+
+# 보조 소속(2026-12-04): 여러 업종에 걸친 종목. **섹터 집계는 주·보조 업종 모두에 포함**하고(판단 개입 없음),
+#   꼬리표·묶음은 그날 재료에 맞는 업종 하나를 모델이 고른다(verify는 허용 업종 중 하나인지만 확인).
+SECTOR_ALT = {
+    "AES": ["재생에너지"],
+    "AKAM": ["사이버보안"],
+    "ARQQ": ["사이버보안"],
+    "BE": ["재생에너지"],
+    "BWXT": ["원전"],
+    "CEG": ["전력기기·데이터센터설비"],
+    "FFIV": ["광통신·네트워크"],
+    "IBM": ["양자컴퓨팅"],
+    "LAES": ["사이버보안"],
+    "NEE": ["재생에너지"],
+    "NET": ["서버·EMS·클라우드인프라"],
+    "PLUG": ["재생에너지"],
+}
+
+# 소형주 수집(2026-12-04): ① 아래 업종의 맵 종목은 시총과 무관하게 **특징주 후보**로 수집(하루 거래대금 $10M+)
+#   ② 그 밖의 맵 종목 중 시총 $1B+·거래대금 $10M+는 **섹터 집계에만** 쓴다(특징주·묶음 후보 아님 — B안)
+RELAX_GROUPS = ("양자컴퓨팅", "사이버보안", "태양광", "재생에너지", "원전")
+SMALL_MIN_CAP_B = 1.0     # ②의 시총 하한
+SMALL_MIN_DV_M = 10.0     # ①②의 하루 평균 거래대금 하한($M) — 허수 체결 방어(아르킷 $19.8M·래피드7 $25M가 최저선)
 # 특징주 행 꼬리표에 쓰는 짧은 표시명(모바일 390px 기준 — 긴 라벨은 줄바꿈을 만든다)
 SECTOR_SHORT = {
  "반도체·메모리": "반도체", "반도체장비": "반도체장비", "광통신·네트워크": "광통신",
- "전력기기·데이터센터설비": "전력설비", "소프트웨어·AI": "소프트웨어", "인터넷·플랫폼": "플랫폼",
- "방산": "방산", "항공우주부품": "항공우주", "항공사": "항공", "은행": "은행", "보험": "보험",
- "자산운용·증권": "자산운용", "에너지": "에너지", "유틸리티": "유틸리티", "제약·헬스케어": "제약",
- "바이오텍": "바이오", "의료기기·서비스": "의료", "필수소비재": "필수소비재", "소매·유통": "소매",
- "자동차": "자동차", "리츠·부동산": "리츠", "운송·물류": "운송", "금속·광업": "금속·광업",
- "주택건설": "주택건설", "건설엔지니어링": "건설E&C", "건자재·시멘트": "건자재", "가상자산": "가상자산", "산업기계·장비": "산업기계",
- "환경·위생서비스": "환경서비스", "서버·EMS·클라우드인프라": "서버·클라우드", "농기계·중장비": "중장비",
- "통신": "통신", "소비전자·완제품": "소비전자", "데이터·분석서비스": "데이터서비스",
+ "전력기기·데이터센터설비": "전력설비", "서버·EMS·클라우드인프라": "서버·클라우드", "소프트웨어": "소프트웨어",
+ "사이버보안": "보안", "양자컴퓨팅": "양자", "IT·비즈니스서비스": "IT서비스", "금융데이터·신용평가": "금융데이터",
+ "전자상거래·생활플랫폼": "전자상거래", "광고·소셜·검색": "광고·소셜", "미디어·엔터": "미디어", "여행·레저": "여행·레저",
+ "방산": "방산", "우주": "우주", "항공우주부품": "항공우주", "항공사": "항공", "은행": "은행", "보험": "보험",
+ "자산운용·증권": "자산운용", "가상자산": "가상자산", "채굴·AI호스팅": "채굴·AI호스팅", "에너지": "에너지",
+ "유틸리티": "유틸리티", "태양광": "태양광", "재생에너지": "재생에너지", "원전": "원전", "제약·헬스케어": "제약",
+ "바이오텍": "바이오", "의료기기·도구": "의료기기", "관리의료·병원·유통": "관리의료", "필수소비재": "필수소비재",
+ "소매·유통": "소매", "자동차": "자동차", "리츠·부동산": "리츠", "운송·물류": "운송", "금속·광업": "금속·광업",
+ "주택건설": "주택건설", "건설엔지니어링": "건설E&C", "건자재·시멘트": "건자재", "산업기계·장비": "산업기계",
+ "환경·위생서비스": "환경서비스", "농기계·중장비": "중장비", "통신": "통신", "소비전자·완제품": "소비전자",
 }
 SEC_MIN_N = 6        # 집계에 쓰려면 시세 확보 종목 수(5면 한 종목이 중위를 흔든다 — 2026-10-23 실측에서 n=5 그룹이 1위로 올라왔다)
 SEC_BREADTH = 60     # 중위 방향과 같은 방향인 종목 비율(%) — '함께 움직였나'
 SEC_EXCESS = 1.5     # 지수 대비 초과(%p) 하한
+# 변동성 큰 업종(2026-12-04 사용자 확정): 평소 업종 중위가 지수와 벌어지는 폭이 일반 업종의 2~4배라(양자 3.63·가상자산 3.58·
+#   태양광 2.53·원전 2.40·보안 2.09%p vs 소프트웨어 0.99·은행 0.70) 일반 기준이면 거의 매일 섹터 상위를 차지한다(양자 60일 중 37일).
+#   기준을 일반의 2배로 올린다. 반도체장비(2.56%p)는 기존 핵심 업종이라 일반 기준 유지(사용자 결정).
+SEC_HV_GROUPS = {"양자컴퓨팅", "사이버보안", "태양광", "원전", "가상자산", "채굴·AI호스팅"}
+SEC_HV_EXCESS = 3.0
+SEC_HV_BREADTH = 70
 
 def _num(v):
     s = str(v or "").replace(",", "").replace("$", "").replace("%", "").strip()
@@ -362,6 +480,85 @@ for s in sorted(CORE_SCAN):
     except Exception as e:
         errors.append(f"chart {s}: {e}")
 
+def yahoo_quote_meta(symbols):
+    """야후 v7 시세(쿠키+crumb) → {심볼: (시총 $B, 하루 평균 거래대금 $M 또는 None, 회사명)}. 실패하면 빈 dict."""
+    import tempfile
+    got = {}
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            jar, ua = os.path.join(td, "c"), ["-A", "Mozilla/5.0"]
+            subprocess.run(["curl", "-s", "-m", "12", "-c", jar, *ua, "https://fc.yahoo.com"], capture_output=True)
+            crumb = subprocess.run(["curl", "-s", "-m", "12", "-b", jar, *ua, "https://query1.finance.yahoo.com/v1/test/getcrumb"],
+                                   capture_output=True, text=True).stdout.strip()
+            if not crumb or len(crumb) > 40 or "<" in crumb:
+                return {}
+            syms = sorted(symbols)
+            for i in range(0, len(syms), 100):
+                url = ("https://query1.finance.yahoo.com/v7/finance/quote?symbols=" + ",".join(syms[i:i + 100]) +
+                       "&fields=marketCap,averageDailyVolume3Month,regularMarketPrice,shortName&crumb=" + crumb)
+                r = subprocess.run(["curl", "-s", "-m", "15", "-b", jar, *ua, url], capture_output=True, text=True)
+                for q in (json.loads(r.stdout).get("quoteResponse") or {}).get("result") or []:
+                    px, av = q.get("regularMarketPrice"), q.get("averageDailyVolume3Month")
+                    got[q["symbol"]] = (round((q.get("marketCap") or 0) / 1e9, 2), round(px * av / 1e6, 1) if px and av else None,
+                                         q.get("shortName") or "")
+    except Exception:
+        return {}
+    return got
+
+SMALL_SECTOR = {}   # 섹터 집계 전용 소형주(B안) {심볼: 등락률} — 특징주·묶음 후보가 아니다
+
+def collect_small_mapped():
+    """업종 맵 종목 중 $10B 미만(수집 밖)을 보강한다(2026-12-04).
+    ① RELAX_GROUPS 맵 종목 → out(특징주 후보, src="relax") ② 그 밖 맵 종목 중 $1B+ → SMALL_SECTOR(섹터 집계만).
+    두 경우 모두 하루 평균 거래대금 SMALL_MIN_DV_M 이상. 등락률은 야후 일봉(직전 완료 세션)으로 받는다."""
+    mapped = {s for v in SECTOR_GROUPS.values() for s in v} | set(SECTOR_ALT)
+    relax = {s for g in RELAX_GROUPS for s in SECTOR_GROUPS.get(g, [])} | \
+            {s for s, gs in SECTOR_ALT.items() if any(g in RELAX_GROUPS for g in gs)}
+    need = sorted(s for s in mapped if s not in out)
+    caps = {}
+    for grp in ("mid", "small", "micro"):           # 시총은 나스닥 스크리너(호출 3번)
+        try:
+            d = get(f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=5000&marketcap={grp}")
+            for x in (((d.get("data") or {}).get("table") or {}).get("rows") or []):
+                c = _num(x.get("marketCap"))
+                if c: caps[x["symbol"].strip().upper().replace("/", "-")] = c / 1e9
+        except Exception as e:
+            errors.append(f"소형주 시총(나스닥 {grp}): {str(e)[:40]}")
+    meta = yahoo_quote_meta(need)
+    if not meta:
+        errors.append("소형주 거래대금(야후) 조회 실패 — 거래대금 하한 없이 시총 기준만 적용")
+    pick = []
+    for s in need:
+        cap = caps.get(s) or (meta.get(s) or (0, None, ""))[0]
+        dvm = (meta.get(s) or (None, None, ""))[1]
+        if dvm is not None and dvm < SMALL_MIN_DV_M:
+            continue
+        if s in relax or cap >= SMALL_MIN_CAP_B:
+            pick.append((s, cap))
+    ver = yahoo_session_pct([s for s, _ in pick])
+    if not ver:
+        errors.append("소형주 등락률(야후 일봉) 전건 실패 — 소형주 보강 생략")
+        return
+    sess = max(v[1] for v in ver.values())
+    n_rel = n_sec = 0
+    for s, cap in pick:
+        v = ver.get(s)
+        if not v or v[1] != sess:
+            continue
+        if s in relax:
+            out[s] = {"symbol": s, "name": (meta.get(s) or (0, 0, ""))[2] or s, "pct": v[0], "mktcap_b": round(cap, 1) if cap else None,
+                      "vol_ratio": None, "src": "relax"}
+            n_rel += 1
+        else:
+            SMALL_SECTOR[s] = v[0]
+            n_sec += 1
+    errors.append(f"소형주 보강: 특징주 후보(완화 업종) {n_rel}종목 · 섹터 집계 전용 {n_sec}종목 (세션 {sess})")
+
+try:
+    collect_small_mapped()
+except Exception as e:
+    errors.append(f"소형주 보강 실패: {str(e)[:60]}")
+
 def tier(r):
     """0=M7, 1=메가캡($200B+), 2=그 외 — 자격 기준·우선순위 겸용"""
     if r["symbol"] in M7:
@@ -381,6 +578,9 @@ for r in rows:
     g = SYM_SECTOR.get(r["symbol"])
     if g:                                  # 맵에 없으면 필드를 만들지 않는다 → 꼬리표 생략(모델 임의 부여 금지)
         r["sector"], r["sector_short"] = g, SECTOR_SHORT.get(g, g)
+    if SECTOR_ALT.get(r["symbol"]):       # 보조 소속 — 꼬리표·묶음은 그날 재료에 맞춰 이 중 하나도 허용(verify)
+        r["sector_alt"] = SECTOR_ALT[r["symbol"]]
+        r["sector_alt_short"] = [SECTOR_SHORT.get(x, x) for x in SECTOR_ALT[r["symbol"]]]
 
 qual = sorted([r for r in rows if r["qualified"]], key=lambda x: (x["tier"], -abs(x["pct"])))
 
@@ -494,19 +694,29 @@ def sector_block():
     except Exception as e:
         raise ValueError(f"S&P 조회 실패({str(e)[:30]})")
     secs = []
-    for label, syms in SECTOR_GROUPS.items():
-        v = [(s, out[s]["pct"]) for s in syms if s in out and out[s].get("pct") is not None]
+    members = {label: list(syms) for label, syms in SECTOR_GROUPS.items()}
+    for s, gs in SECTOR_ALT.items():                 # 보조 소속은 해당 업종 집계에도 넣는다(2026-12-04)
+        for g in gs:
+            members.setdefault(g, []).append(s)
+    pool = dict(SMALL_SECTOR)                        # 섹터 집계 전용 소형주(B안) + 수집분
+    pool.update({s: r["pct"] for s, r in out.items() if r.get("pct") is not None})
+    for label, syms in members.items():
+        v = [(s, pool[s]) for s in dict.fromkeys(syms) if s in pool]
         if len(v) < SEC_MIN_N:
             continue
         med = statistics.median(p for _, p in v)
         same = sum(1 for _, p in v if (p > 0) == (med > 0))
         big = [x for x in v if abs(x[1]) >= 5 and (x[1] > 0) == (med > 0)]
-        secs.append({"label": label, "n": len(v), "median": round(med, 2),
+        secs.append({"label": label, "n": len(v), "n_small": sum(1 for s, _ in v if s in SMALL_SECTOR),
+                     "hv": label in SEC_HV_GROUPS, "median": round(med, 2),
                      "excess": round(med - index_pct, 2), "breadth": round(same / len(v) * 100),
                      "big5": len(big),
                      "top": [{"symbol": s, "pct": round(p, 2)} for s, p in sorted(v, key=lambda x: -abs(x[1]))[:3]]})
     secs.sort(key=lambda x: -x["excess"])
-    ok = [x for x in secs if x["n"] >= SEC_MIN_N and x["breadth"] >= SEC_BREADTH and abs(x["excess"]) >= SEC_EXCESS]
+    def _ok(x):
+        br, ex = (SEC_HV_BREADTH, SEC_HV_EXCESS) if x["hv"] else (SEC_BREADTH, SEC_EXCESS)
+        return x["n"] >= SEC_MIN_N and x["breadth"] >= br and abs(x["excess"]) >= ex
+    ok = [x for x in secs if _ok(x)]
     # 강세는 업종 자체가 올랐어야 한다(2026-11-23 사용자 결정): 지수보다 덜 빠졌을 뿐인 하락 업종이
     # '강세'로 실리던 문제 — 11/06 유틸리티 −0.2%·환경·위생서비스 −0.4%·주택건설 −0.7%, 11/20 보험 −0.42%,
     # 11/21 제약·헬스케어 −0.32%가 강세 칸에 올랐다. 중위 등락률 > 0 인 업종만 강세 후보.
@@ -524,6 +734,8 @@ def sector_block():
         x["pick"] = "강세" if x["label"] in strong else ("약세" if x["label"] in weak else "")
     return {"index": "S&P 500", "index_pct": index_pct, "strong": strong, "weak": weak, "cand": cand,
             "rule": f"후보 = 종목 {SEC_MIN_N}개+ · 방향일치 {SEC_BREADTH}%+ · |지수 대비 초과| {SEC_EXCESS}%p+ "
+                    f"(변동성 큰 업종 {'·'.join(sorted(SEC_HV_GROUPS))}은 {SEC_HV_BREADTH}%+·{SEC_HV_EXCESS}%p+) "
+                    "· 집계 = 수집분 + 맵 소형주($1B+·거래대금 $10M+, 섹터 전용) · 보조 소속은 해당 업종에도 포함 "
                     "· 강세=초과 상위 3(중위 등락률 > 0인 업종만) / 약세=하위 3(중위 등락률 < 0인 업종만) ·후보 없으면 '뚜렷한 업종 없음'(억지 채움 금지) "
                     "· cand=후보 전체(묶음 ⓐ 면제 대상)",
             "sectors": secs}

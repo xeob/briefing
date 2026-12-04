@@ -157,6 +157,8 @@ _by_pct = {}
 for r in (mv.get("all") or []):
     if isinstance(r.get("pct"), (int, float)) and r.get("sector"):
         _by_pct.setdefault(round(r["pct"], 2), []).append(r["sector"])
+        for _alt in r.get("sector_alt") or []:          # 보조 소속(2026-12-04)도 그 업종 묶음 멤버로 인정
+            _by_pct[round(r["pct"], 2)].append(_alt)
 
 def _grp_sector(body):
     """묶음행 본문의 등락률들로 멤버를 역추적해 다수 업종을 돌려준다(못 찾으면 None)."""
@@ -182,6 +184,17 @@ for m in re.finditer(r'mv-n">(그 외[^<]*동반[^<]*)</span></div><div class="m
                           f"— 현재 {big4}개({len(pcts)}종목·최상위 {max(pcts):.2f}%)")
     elif big < 3:
         issues.append(f"[특징주] 묶음 '{label}'의 |5%|+ 종목이 {big}개(<3) — 성립 조건 미달, 묶음 해체(멤버는 섹터 파트·감사기록으로) 또는 재구성")
+
+# 7c) 묶음행 중복 게재 금지(2026-12-04 — 보조 소속 도입): 한 종목은 하루에 묶음 하나에만 싣는다.
+#     묶음 본문은 '한글명&nbsp;<span>±x.xx%</span>' 나열이라 (이름, 등락률) 쌍으로 대조한다.
+_seen_grp = {}
+for m in re.finditer(r'mv-n">(그 외[^<]*동반[^<]*)</span></div><div class="mv-r">(.*?)</div>', html):
+    for nm, pc in re.findall(r'([^·<>]+?)&nbsp;\s*<span class="(?:up|down)">([+\-−][\d.]+%)</span>', m.group(2)):
+        key = (nm.strip(), pc)
+        if key in _seen_grp and _seen_grp[key] != m.group(1).strip():
+            issues.append(f"[특징주] '{key[0]} {pc}'가 묶음 두 곳('{_seen_grp[key]}'·'{m.group(1).strip()}')에 중복 — "
+                          "그날 재료에 맞는 업종 하나에만 싣기(보조 소속 종목)")
+        _seen_grp.setdefault(key, m.group(1).strip())
 
 # 8) 일정 1순위 누락 차단: events.json의 must_include가 미국장 주요 일정 표에 있는지(키워드 매칭)
 try:
@@ -383,9 +396,12 @@ if sc.get("sectors") is not None:
 #     ⓐ 실적 섹션 헤더 등락률 = 그 세션 정규장 등락률(movers.json all[].pct)
 #     ⓑ 마감 후 발표 종목은 본문에 '시간외 ±%'(afterhours.reporters[].pct, confirmed만) 표기 — 장 전 발표분은 표기 안 함
 #        (실측 2026-10-22: 장 전 발표 LMT의 시간외는 −0.20%로 무의미, 마감 후 발표 WDC는 −5.71%로 그게 본반응)
-#     ⓒ 개별 행 업종 꼬리표(mv-t) = movers.json all[].sector_short 그대로, 맵에 없으면 꼬리표 금지
+#     ⓒ 개별 행 업종 꼬리표(mv-t) = movers.json all[].sector_short 그대로(보조 소속은 sector_alt_short도 허용 — 2026-12-04), 맵에 없으면 꼬리표 금지
 allpct = {r["symbol"]: r["pct"] for r in mv.get("all", []) if r.get("symbol")}
 allsec = {r["symbol"]: r.get("sector_short") for r in mv.get("all", []) if r.get("symbol")}
+# 보조 소속(2026-12-04): 그날 재료에 맞춰 보조 업종 꼬리표도 허용
+allsec_ok = {r["symbol"]: {r.get("sector_short")} | set(r.get("sector_alt_short") or [])
+             for r in mv.get("all", []) if r.get("symbol") and r.get("sector_short")}
 reps = ((mv.get("afterhours") or {}).get("reporters")) or {}
 earn_sec = seg(L_EARN, L_SCHED)
 if ea and earn_sec:
@@ -416,9 +432,10 @@ for part_name, part in (("급등", seg(L_UP, L_DN)),
         sym, tag = m.group(1), m.group(2)
         got = re.sub(r'<[^>]+>', '', tag).strip()
         want = allsec.get(sym)
-        if want and got != want:
-            issues.append(f"[특징주] {part_name} {sym} 업종 꼬리표 '{got or '없음'}' ≠ 원본 '{want}' "
-                          "— movers.json all[].sector_short 그대로")
+        okset = allsec_ok.get(sym, {want})
+        if want and got not in okset:
+            issues.append(f"[특징주] {part_name} {sym} 업종 꼬리표 '{got or '없음'}' ≠ 허용 '{' / '.join(sorted(x for x in okset if x))}' "
+                          "— movers.json all[].sector_short(또는 그날 재료에 맞는 sector_alt_short) 그대로")
         if got and not want:
             issues.append(f"[특징주] {part_name} {sym} 업종 꼬리표 '{got}'는 업종 맵에 없는 종목 — 꼬리표 생략"
                           "(임의 분류 금지, 맵 보강은 movers.py SECTOR_GROUPS)")
