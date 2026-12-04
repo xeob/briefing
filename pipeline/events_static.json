@@ -1,15 +1,9 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
  "ff_variants": {
-  "2026-11-13|core ppi": {
-   "0.3": "m/m"
-  },
-  "2026-11-13|ppi": {
-   "0.4": "m/m"
-  },
   "2026-11-17|core retail sales": {
    "0.4": "m/m"
   },
@@ -80,54 +74,6 @@
  },
  "events": [
   {
-   "date": "2026-12-04",
-   "time": "22:30",
-   "title": "시간당 평균임금",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "시간당",
-    "임금"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "time": "22:30",
-   "title": "고용보고서(비농업)",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "고용",
-    "NFP",
-    "비농업"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "time": "22:30",
-   "title": "실업률",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "실업률"
-   ]
-  },
-  {
-   "date": "2026-12-05",
-   "time": "00:00",
-   "title": "미시간 기대인플레",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "기대인플레",
-    "미시간"
-   ]
-  },
-  {
    "date": "2026-12-08",
    "time": "01:00",
    "title": "NY연은 기대인플레",
@@ -186,6 +132,28 @@
    "src": "static",
    "keywords": [
     "굴스비"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "04:00",
+   "title": "연준 쿡 발언",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "쿡"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "04:00",
+   "title": "연준 월러 발언",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "월러"
    ]
   },
   {
