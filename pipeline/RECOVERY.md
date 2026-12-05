@@ -1311,7 +1311,7 @@ SECTOR_ALT = {
 #   ② 그 밖의 맵 종목 중 시총 $1B+·거래대금 $10M+는 **섹터 집계에만** 쓴다(특징주·묶음 후보 아님 — B안)
 RELAX_GROUPS = ("양자컴퓨팅", "사이버보안", "태양광", "재생에너지", "원전")
 SMALL_MIN_CAP_B = 1.0     # ②의 시총 하한
-SMALL_MIN_DV_M = 10.0     # ①②의 하루 평균 거래대금 하한($M) — 허수 체결 방어(아르킷 $19.8M·래피드7 $25M가 최저선)
+SMALL_MIN_DV_M = 10.0     # ①②의 하루 평균 거래대금 하한($M, 20일 평균) — 허수 체결 방어(아르킷 $19.8M·래피드7 $25M가 최저선)
 # 특징주 행 꼬리표에 쓰는 짧은 표시명(모바일 390px 기준 — 긴 라벨은 줄바꿈을 만든다)
 SECTOR_SHORT = {
  "반도체·메모리": "반도체", "반도체장비": "반도체장비", "광통신·네트워크": "광통신",
@@ -1488,37 +1488,37 @@ for s in sorted(CORE_SCAN):
     except Exception as e:
         errors.append(f"chart {s}: {e}")
 
-def yahoo_quote_meta(symbols):
-    """야후 v7 시세(쿠키+crumb) → {심볼: (시총 $B, 하루 평균 거래대금 $M 또는 None, 회사명)}. 실패하면 빈 dict."""
-    import tempfile
-    got = {}
-    try:
-        with tempfile.TemporaryDirectory() as td:
-            jar, ua = os.path.join(td, "c"), ["-A", "Mozilla/5.0"]
-            subprocess.run(["curl", "-s", "-m", "12", "-c", jar, *ua, "https://fc.yahoo.com"], capture_output=True)
-            crumb = subprocess.run(["curl", "-s", "-m", "12", "-b", jar, *ua, "https://query1.finance.yahoo.com/v1/test/getcrumb"],
-                                   capture_output=True, text=True).stdout.strip()
-            if not crumb or len(crumb) > 40 or "<" in crumb:
-                return {}
-            syms = sorted(symbols)
-            for i in range(0, len(syms), 100):
-                url = ("https://query1.finance.yahoo.com/v7/finance/quote?symbols=" + ",".join(syms[i:i + 100]) +
-                       "&fields=marketCap,averageDailyVolume3Month,regularMarketPrice,shortName&crumb=" + crumb)
-                r = subprocess.run(["curl", "-s", "-m", "15", "-b", jar, *ua, url], capture_output=True, text=True)
-                for q in (json.loads(r.stdout).get("quoteResponse") or {}).get("result") or []:
-                    px, av = q.get("regularMarketPrice"), q.get("averageDailyVolume3Month")
-                    got[q["symbol"]] = (round((q.get("marketCap") or 0) / 1e9, 2), round(px * av / 1e6, 1) if px and av else None,
-                                         q.get("shortName") or "")
-    except Exception:
-        return {}
-    return got
+def chart_daily(sym):
+    """야후 일봉(v8 chart — 클라우드에서도 열린다) → 직전 완료 세션 {date, pct, dv(20일 평균 거래대금 $M), name}.
+    2026-12-05: 쿠키·crumb 방식(v7 quote)이 클라우드에서 빈 응답이라 이 경로로 바꿨다. 장 마감 직후 당일 일봉이
+    비어 있으면 실시간가(regularMarketTime)로 보정한다(9/4 CORE_SCAN 이틀치 오집계 수정과 같은 방식)."""
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1mo&interval=1d")["chart"]["result"][0]
+    m, q = r["meta"], r["indicators"]["quote"][0]
+    bars = [(datetime.datetime.fromtimestamp(t, ET).date(), c, v)
+            for t, c, v in zip(r.get("timestamp") or [], q.get("close") or [], q.get("volume") or []) if c]
+    now_et = datetime.datetime.now(ET)
+    bars = [b for b in bars if not (b[0] == now_et.date() and now_et.hour < 16)]
+    last_px, rmt = m.get("regularMarketPrice"), m.get("regularMarketTime")
+    rmt_d = datetime.datetime.fromtimestamp(rmt, ET).date() if rmt else None
+    if last_px and bars and rmt_d and rmt_d > bars[-1][0] and not (rmt_d == now_et.date() and now_et.hour < 16):
+        date, pct = rmt_d, (last_px / bars[-1][1] - 1) * 100
+    elif len(bars) >= 2:
+        date, pct = bars[-1][0], (bars[-1][1] / bars[-2][1] - 1) * 100
+    else:
+        raise ValueError("일봉 부족")
+    vv = [c * v / 1e6 for _, c, v in bars[-20:] if v]
+    return {"date": date, "pct": round(pct, 2), "dv": round(sum(vv) / len(vv), 1) if vv else None,
+            "name": m.get("shortName") or m.get("longName") or sym}
 
 SMALL_SECTOR = {}   # 섹터 집계 전용 소형주(B안) {심볼: 등락률} — 특징주·묶음 후보가 아니다
 
 def collect_small_mapped():
     """업종 맵 종목 중 $10B 미만(수집 밖)을 보강한다(2026-12-04).
     ① RELAX_GROUPS 맵 종목 → out(특징주 후보, src="relax") ② 그 밖 맵 종목 중 $1B+ → SMALL_SECTOR(섹터 집계만).
-    두 경우 모두 하루 평균 거래대금 SMALL_MIN_DV_M 이상. 등락률은 야후 일봉(직전 완료 세션)으로 받는다."""
+    두 경우 모두 하루 평균 거래대금 SMALL_MIN_DV_M 이상. 등락률·거래대금·회사명은 chart_daily()(야후 일봉, 종목별 병렬).
+    대형주가 그날 나스닥 대형 수집에서 빠져 여기로 들어오면 시총은 LIVE_MEGA로 채운다."""
     mapped = {s for v in SECTOR_GROUPS.values() for s in v} | set(SECTOR_ALT)
     relax = {s for g in RELAX_GROUPS for s in SECTOR_GROUPS.get(g, [])} | \
             {s for s, gs in SECTOR_ALT.items() if any(g in RELAX_GROUPS for g in gs)}
@@ -1532,35 +1532,36 @@ def collect_small_mapped():
                 if c: caps[x["symbol"].strip().upper().replace("/", "-")] = c / 1e9
         except Exception as e:
             errors.append(f"소형주 시총(나스닥 {grp}): {str(e)[:40]}")
-    meta = yahoo_quote_meta(need)
-    if not meta:
-        errors.append("소형주 거래대금(야후) 조회 실패 — 거래대금 하한 없이 시총 기준만 적용")
-    pick = []
-    for s in need:
-        cap = caps.get(s) or (meta.get(s) or (0, None, ""))[0]
-        dvm = (meta.get(s) or (None, None, ""))[1]
-        if dvm is not None and dvm < SMALL_MIN_DV_M:
-            continue
-        if s in relax or cap >= SMALL_MIN_CAP_B:
-            pick.append((s, cap))
-    ver = yahoo_session_pct([s for s, _ in pick])
-    if not ver:
-        errors.append("소형주 등락률(야후 일봉) 전건 실패 — 소형주 보강 생략")
+    # 시총은 나스닥 스크리너, 등락률·거래대금·회사명은 야후 일봉(종목별, 병렬)
+    pre = [s for s in need if s in relax or caps.get(s, 0) >= SMALL_MIN_CAP_B]
+    from concurrent.futures import ThreadPoolExecutor
+    def one(s):
+        try:
+            return s, chart_daily(s)
+        except Exception:
+            return s, None
+    with ThreadPoolExecutor(6) as ex:
+        got = {s: d for s, d in ex.map(one, pre) if d}
+    if not got:
+        errors.append("소형주 일봉(야후) 전건 실패 — 소형주 보강 생략")
         return
-    sess = max(v[1] for v in ver.values())
-    n_rel = n_sec = 0
-    for s, cap in pick:
-        v = ver.get(s)
-        if not v or v[1] != sess:
-            continue
+    sess = max(d["date"] for d in got.values())
+    n_rel = n_sec = n_dv = 0
+    for s, d in got.items():
+        if d["date"] != sess:
+            continue                                  # 거래정지·상장폐지 등 세션이 다른 종목
+        if d["dv"] is not None and d["dv"] < SMALL_MIN_DV_M:
+            n_dv += 1
+            continue                                  # 거래대금 미달(허수 체결 방어)
         if s in relax:
-            out[s] = {"symbol": s, "name": (meta.get(s) or (0, 0, ""))[2] or s, "pct": v[0], "mktcap_b": round(cap, 1) if cap else None,
-                      "vol_ratio": None, "src": "relax"}
+            out[s] = {"symbol": s, "name": d["name"], "pct": d["pct"],
+                      "mktcap_b": round(caps[s], 1) if caps.get(s) else LIVE_MEGA.get(s), "vol_ratio": None, "src": "relax"}
             n_rel += 1
         else:
-            SMALL_SECTOR[s] = v[0]
+            SMALL_SECTOR[s] = d["pct"]
             n_sec += 1
-    errors.append(f"소형주 보강: 특징주 후보(완화 업종) {n_rel}종목 · 섹터 집계 전용 {n_sec}종목 (세션 {sess})")
+    errors.append(f"소형주 보강: 특징주 후보(완화 업종) {n_rel}종목 · 섹터 집계 전용 {n_sec}종목 · 거래대금 미달 제외 {n_dv} "
+                  f"· 일봉 확보 {len(got)}/{len(pre)} (세션 {sess})")
 
 try:
     collect_small_mapped()
