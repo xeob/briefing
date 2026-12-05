@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
@@ -86,6 +86,19 @@
    ]
   },
   {
+   "date": "2026-12-08",
+   "time": "22:30",
+   "title": "고용보고서(비농업)",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "고용",
+    "NFP",
+    "비농업"
+   ]
+  },
+  {
    "date": "2026-12-10",
    "time": "04:00",
    "title": "FOMC",
@@ -132,6 +145,17 @@
    "src": "static",
    "keywords": [
     "굴스비"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "23:40",
+   "title": "연준 Barkin 발언",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "Barkin"
    ]
   },
   {
