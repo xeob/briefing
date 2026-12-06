@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-06 06:40",
+ "generated_kst": "2026-12-07 06:40",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
   {
@@ -89,6 +89,14 @@
    "cap_b": 485.3,
    "tier": "메가캡",
    "eps_forecast": "$4.88"
+  },
+  {
+   "date": "2026-12-14",
+   "symbol": "ORCL",
+   "name_ko": "오라클",
+   "cap_b": 325.6,
+   "tier": "메가캡",
+   "eps_forecast": "$1.56"
   }
  ]
 }

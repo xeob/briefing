@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
@@ -70,6 +70,26 @@
   },
   "2026-12-04|average hourly earnings": {
    "0.3": "m/m"
+  },
+  "2026-12-07|consumer credit": {
+   "14.2B": "m/m"
+  },
+  "2026-12-08|revised nonfarm productivity": {
+   "4.3": "q/q"
+  },
+  "2026-12-08|revised unit labor costs": {
+   "-1.4": "q/q"
+  },
+  "2026-12-09|final wholesale inventories": {
+   "0.9": "m/m"
+  },
+  "2026-12-10|core cpi": {
+   "0.2": "m/m",
+   "2.9": "y/y"
+  },
+  "2026-12-10|cpi": {
+   "-0.1": "m/m",
+   "3.7": "y/y"
   }
  },
  "events": [
@@ -201,6 +221,18 @@
    "src": "static",
    "keywords": [
     "소매판매"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "00:00",
+   "title": "미시간 기대인플레",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "기대인플레",
+    "미시간"
    ]
   }
  ]

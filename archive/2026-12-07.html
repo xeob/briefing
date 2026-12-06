@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제 브리핑</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1a1a19; --sub:#63625d; --muted:#9a9992;
+  --border:#e6e5e1; --up:#0a7d33; --down:#d21c1c; --accent:#2f6fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181817; --card:#242422; --text:#f0efec; --sub:#a7a6a0; --muted:#77766f;
+    --border:#38372f; --up:#3fb950; --down:#f5564a; --accent:#5a9bf0; }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 24px;}
+a{color:inherit;text-decoration:none;}
+
+.head{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;}
+.head-title{font-size:20px;font-weight:600;}
+.head-date{font-size:13px;color:var(--muted);}
+.head-sub{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;}
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);}
+.sec-note{font-size:11px;color:var(--muted);}
+
+/* 뉴스 */
+.field{margin-bottom:11px;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;}
+.t-pol{color:#d21c1c;background:rgba(210,28,28,.12);}
+.t-eco{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-wor{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.t-it{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.t-ind{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ind{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.s-fed{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.s-earn{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ipo{color:#0a7d33;background:rgba(10,125,51,.13);}
+.s-etc{color:var(--muted);background:var(--bg);}
+.heads{margin-top:5px;font-size:13.5px;line-height:1.85;}
+
+/* 키워드 (설명은 키워드 아래 줄바꿈) */
+.kw{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.kw-n{font-size:13px;font-weight:600;color:var(--sub);width:13px;flex-shrink:0;}
+.kw-t{font-size:14px;font-weight:600;}
+.kw-d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* 미국시장 */
+.sum{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.5;text-align:justify;text-justify:inter-ideograph;}
+.cmt{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55;text-align:justify;text-justify:inter-ideograph;}
+.divide{border-top:0.5px solid var(--border);margin:11px 0;}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.idx{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.idx-name{font-size:12px;color:var(--sub);margin-bottom:3px;}
+.idx-val{font-size:17px;font-weight:600;}
+.idx-chg{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap;}
+.up{color:var(--up);} .down{color:var(--down);}
+.nf{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:10px;background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.nf-name{font-size:12px;color:var(--sub);}
+.nf-r{display:flex;align-items:baseline;gap:8px;white-space:nowrap;}
+.nf-val{font-size:17px;font-weight:600;}
+.nf-chg{font-size:12px;font-weight:600;}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.chip{font-size:11px;text-align:center;background:var(--bg);border:0.5px solid var(--border);padding:4px 4px 5px;border-radius:12px;line-height:1.3;}
+.chip .cn{display:block;font-size:10px;color:var(--muted);}
+.chip .cv{display:block;white-space:nowrap;font-weight:600;}
+.chip .cd{font-weight:400;font-size:10.5px;}
+.t-strong{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-weak{color:#d21c1c;background:rgba(210,28,28,.12);}
+.sector-names{margin-top:5px;font-size:13.5px;line-height:1.6;}
+.sector-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.mv{margin-bottom:9px;}
+.mv-h{display:flex;align-items:baseline;gap:8px;}
+.mv-n{font-size:14px;font-weight:600;}
+.mv-p{font-size:13px;font-weight:600;}
+.ah-p{font-size:12.5px;font-weight:600;}
+.mv-t{font-size:11px;color:var(--muted);white-space:nowrap;}
+.mv-r{font-size:12px;color:var(--sub);line-height:1.5;}
+.sched{font-size:12.5px;color:var(--sub);line-height:1.75;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:2px 8px 6px 0;border-bottom:0.5px solid var(--border);}
+.tbl td{padding:7px 8px 7px 0;border-bottom:0.5px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{font-weight:600;}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;}
+@media (max-width:430px){
+  .wrap{padding:16px 12px 20px;}
+  .heads{font-size:13px;}
+  .idx-val{font-size:15px;}
+  .idx-chg{font-size:10.5px;}
+  .nf{gap:32px;} .nf-val{font-size:15px;} .nf-chg{font-size:10.5px;}
+  .tbl{font-size:11px;}
+  .tbl td{padding:6px 6px 6px 0;}
+  .mv-r{font-size:11.5px;}
+  .cmt{font-size:12px;}
+  .sum{font-size:13px;}
+  .sched{font-size:12px;}
+  .kw-d{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="head-row">
+      <span class="head-title">경제 브리핑</span>
+      <span class="head-date">2026.12.07 (월)</span>
+    </div>
+    <p class="head-sub">전일 15:20 ~ 당일 06:30 자료를 바탕으로 제작되었습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">주요 뉴스</span></div>
+    <div class="field"><span class="tag t-pol">정치</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261206046300004">서울중앙지법 오늘 판사회의…'조희대 탄핵 규탄' 입장 낼 듯</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206032451001">이 대통령 부부 청와대 관저 입주…"직주일치로 일할 시간 확보"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206035351001">국힘 "한준호 지명 철회해야"…여당은 "청문회서 검증" 엄호</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206045051001">강금실 "국가보안법 폐지, 안보 지형상 현명한 선택 아냐"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-eco">경제</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261207001500071">트럼프 "미 금리 너무 높은 건 연준 잘못…대폭 인하 필요"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206038500002">중소기업 대출 변동금리 비중 80% 육박…이자 부담 커진다</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261205051200002">증시 조정에 자산운용사 3분기 순익 94% 급감…6할이 적자</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206027700003">한-아세안, 부산서 FTA 개선 3차 협상…13개 분야 문안 협의</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-wor">세계</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261207003152079">이스라엘 아이젠코트 '소수 정부' 선언…네타냐후 실각 가시화</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261207003800071">미 중부사령부 "오만만서 이란 봉쇄 위반 유조선 무력화"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261207005700071">아군 오인사격에 미 F-16 호르무즈서 추락…"표적 오인"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261207002700098">르펜, 멜로니와 강경 우파 연대 타진…"EU 함께 개혁하자"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-it">IT</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261207003200071">"미 안보국, AI 기업에 '암호 해독' 연구 중단 요청"</a><br>
+        · <a href="https://zdnet.co.kr/view/?no=20261206202628">F5 "패치 나오기 전부터 공격 방어 체계 갖춰야"</a><br>
+        · <a href="https://zdnet.co.kr/view/?no=20261206231913">쿠팡이츠, 배달 1분만 늦어도 보상…'도착보장' 확대</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261204160400017">AI 커닝 비상인데 국내 시험규정엔 'AI 금지' 없어</a>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-ind">산업</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261206028900003">GS건설, 사가정·여의도서 1조6천억원 정비사업 수주</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206047800004">LG가 장녀 부부 미공개정보 주식 의혹 무죄 확정</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261205001600030">외형 키운 CU vs 내실 다진 GS25…편의점 1위 경쟁 치열</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261206026600530">DHL코리아 임직원 개인정보 잇단 유출…최소 1천31명</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">핫한 키워드 Top 3</span></div>
+    <div class="kw"><span class="kw-n">1</span><div><div class="kw-t">양자 공포 · 비트코인</div><div class="kw-d">NSA의 양자내성암호 전환 가속 권고 뒤 비트코인이 4만달러대까지 밀렸다가 4만6천달러대로 반등. 업비트에선 2024년 2월 이후 처음 6천만원이 깨졌다.</div></div></div>
+    <div class="kw"><span class="kw-n">2</span><div><div class="kw-t">오픈AI 매출 미달</div><div class="kw-d">WSJ이 오픈AI의 11월 말 연환산 매출을 약 500억달러(내부 4분기 목표 대비 20% 미달)로 보도. AI 설비투자 회수 의문이 미국 반도체·전력주를 끌어내렸다.</div></div></div>
+    <div class="kw" style="margin-bottom:0;"><span class="kw-n">3</span><div><div class="kw-t">주가 누르기 방지법</div><div class="kw-d">기재부 상속·증여세법 초안이 상속세를 주식 시가의 90%로 상한하자 이 대통령이 "독소조항을 걷어내라"며 수정을 지시, 자본시장 대전환 위원회가 재논의한다.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">미국 시장</span><span class="sec-note">12/5~6 주말 휴장 · 수치는 직전 거래일 12/4(금) 종가</span></div>
+    <p class="sum">오픈AI 매출 목표 미달 보도에 AI 거래가 통째로 되돌려졌다 — 필라델피아 반도체 −6.40%, 나스닥 −2.37%.</p>
+    <p class="cmt">WSJ은 오픈AI의 11월 말 연환산 매출이 약 500억달러로 9월 말과 사실상 같고 자체 4분기 목표를 약 20% 밑돈다고 보도했다(블룸버그는 GPT-6.2 출시 부진을 주된 이유로 지목). AI 설비투자의 회수 시점에 의문이 붙자 반도체·네오클라우드·전력설비가 동반 급락했고, 여기에 세마포가 엔비디아의 3분기 10-Q 제출 기한(12/4) 초과를 보도해 엔비디아가 −7.81%로 마감했다 — 전일 젠슨 황 CEO의 상원 청문회 직후다.<br><br>11월 고용은 6천명 감소로 예상(+9.2만명)을 크게 밑돌았고 실업률은 4.0%로 내렸다. 평소라면 경기 둔화 신호지만 연준의 12월 인하 여부가 쟁점인 국면이라 '고용 둔화 → 인하 명분'으로 읽혀 10년물 금리를 5.022%로 끌어내렸다. 지수는 빠졌어도 동일가중 S&P가 거의 보합이었던 것은 하락이 AI 대형주에 집중됐다는 뜻이다.<br><br>양자 공포는 양방향으로 작용했다. NSA의 양자내성암호 전환 가속 권고(12/2)에 '오픈AI가 P=BQP를 증명했다'는 미확인 소문(오픈AI 부인)이 겹쳐 비트코인이 4만달러대까지 밀렸고, 채굴·AI호스팅과 양자컴퓨팅주는 직전 나흘간의 급등분을 반납했다. 반대로 사이버보안은 스코샤뱅크가 포티넷을 Sector Outperform으로 올리며(목표가 $140→$240) 강세였고, 센티넬원은 실적까지 겹쳐 20% 가까이 뛰었다.<br><br>자금은 디펜시브로 옮겨갔다. 레이먼드제임스가 유나이티드헬스·휴마나를 Strong Buy로 올리며 관리의료·병원이 올랐고, 제약·헬스케어와 IT·비즈니스서비스도 지수를 3%p 넘게 앞섰다.</p>
+
+    <div class="divide"></div>
+    <div class="idx-grid">
+      <div class="idx"><div class="idx-name">다우</div><div class="idx-val">50,760.79</div><div class="idx-chg down">▼ −396.08 (−0.77%)</div></div>
+      <div class="idx"><div class="idx-name">나스닥</div><div class="idx-val">24,186.78</div><div class="idx-chg down">▼ −586.24 (−2.37%)</div></div>
+      <div class="idx"><div class="idx-name">S&amp;P 500</div><div class="idx-val">7,297.07</div><div class="idx-chg down">▼ −108.91 (−1.47%)</div></div>
+      <div class="idx"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">9,362.48</div><div class="idx-chg down">▼ −639.81 (−6.40%)</div></div>
+    </div>
+    <div class="nf"><span class="nf-name">코스피200 야간선물</span><span class="nf-r"><span class="nf-val">826.30</span><span class="nf-chg up">▲ +1.60%</span></span></div>
+
+    <div class="divide"></div>
+    <div class="lbl">시장 지표</div>
+    <div class="chips">
+      <span class="chip"><span class="cn">美10년물</span><span class="cv">5.022% <span class="cd down">−1.06%</span></span></span><span class="chip"><span class="cn">달러인덱스</span><span class="cv">104.90 <span class="cd down">−0.13%</span></span></span><span class="chip"><span class="cn">원/달러</span><span class="cv">1,318.1 <span class="cd up">+0.13%</span></span></span>
+      <span class="chip"><span class="cn">WTI</span><span class="cv">$83.15 <span class="cd down">−1.43%</span></span></span><span class="chip"><span class="cn">BTC</span><span class="cv">$46,666 <span class="cd up">+8.48%</span></span></span><span class="chip"><span class="cn">금</span><span class="cv">$3,783.3 <span class="cd up">+0.33%</span></span></span>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">섹터</div>
+    <div class="field"><span class="tag t-strong">강세</span>
+      <div class="sector-names">관리의료·병원·유통&nbsp;<span class="up">+1.7%</span> · 제약·헬스케어&nbsp;<span class="up">+1.6%</span> · IT·비즈니스서비스&nbsp;<span class="up">+1.6%</span></div>
+      <div class="sector-note">레이먼드제임스의 UNH·휴마나 Strong Buy 상향 + AI 비중 축소 자금의 디펜시브 이동</div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-weak">약세</span>
+      <div class="sector-names">채굴·AI호스팅&nbsp;<span class="down">−10.8%</span> · 양자컴퓨팅&nbsp;<span class="down">−9.0%</span> · 반도체장비&nbsp;<span class="down">−6.5%</span></div>
+      <div class="sector-note">비트코인 4만달러대 추락에 채굴주 직격(비트디어 −16.4%·테라울프 −14.5%), 양자는 P=BQP 소문 반납, 장비는 AI 설비투자 둔화 우려</div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급등</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">센티넬원 (S)</span><span class="mv-t">보안</span><span class="mv-p up">+19.98%</span></div><div class="mv-r">3분기 매출 3억1,470만달러(+22%)·연 매출 가이던스 12억달러로 상향<br>12/2 이사회서 3억달러 자사주 매입 승인 — 2021년 상장 후 최대 상승</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">도큐사인 (DOCU)</span><span class="mv-t">소프트웨어</span><span class="mv-p up">+15.07%</span></div><div class="mv-r">3분기 조정 EPS $1.25(예상 $1.18)·매출 8억9,690만달러(+9.6%)<br>연간 ARR 성장 목표 8.5~9%→9~9.25% 상향</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">포티넷 (FTNT)</span><span class="mv-t">보안</span><span class="mv-p up">+8.31%</span></div><div class="mv-r">스코샤뱅크, 양자내성암호 전환 수요를 들어 Sector Outperform으로 상향<br>목표가 $140→$240</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">울타뷰티 (ULTA)</span><span class="mv-t">소매</span><span class="mv-p up">+5.88%</span></div><div class="mv-r">3분기 동일매장 매출 +5.8%<br>연간 EPS 가이던스 $28.70~29.00→$29.05~29.25 상향</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">쿠퍼컴퍼니스 (COO)</span><span class="mv-p up">+5.68%</span></div><div class="mv-r">4분기 매출 10억7,500만달러·EPS $1.08로 가이던스 중간값 상회<br>헝가리 생산 통합으로 연 5천만달러 이상 절감 계획</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">앤트로픽 (ANT)</span><span class="mv-p up">+4.10%</span></div><div class="mv-r">WSJ의 오픈AI 4분기 매출 목표 20% 미달 보도에 반사 수혜<br>멘로벤처스 집계 기업 API 지출 점유율 앤트로픽 55% vs 오픈AI 31%</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급락</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">프리덤홀딩 (FRHC)</span><span class="mv-t">자산운용</span><span class="mv-p down">−25.40%</span></div><div class="mv-r">SEC가 회사와 투르로프 CEO를 사기 혐의로 뉴욕남부지법에 제소<br>미 IPO 주식 배정 없이 수수료 수익 인식·없는 종목을 계좌에 기재한 혐의</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">세레브라스 (CBRS)</span><span class="mv-t">반도체</span><span class="mv-p down">−17.71%</span></div><div class="mv-r">12/1 리오르 수잔 이사 등 내부자가 2,200만달러어치 매도한 것으로 공시<br>3분기 매출의 34%가 오픈AI — 매출 미달 보도에 직격</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">코어위브 (CRWV)</span><span class="mv-t">서버·클라우드</span><span class="mv-p down">−12.23%</span></div><div class="mv-r">GPU를 담보로 한 43억달러 대출을 SOFR+300bp로 가격 결정<br>12/1 니틴 아그라왈 CFO의 지분 매도(사전 계획분) 공시</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">암홀딩스 (ARM)</span><span class="mv-t">반도체</span><span class="mv-p down">−10.15%</span></div><div class="mv-r">헌터브룩, 소프트뱅크발 미공개 매출이 연 8억달러·전체의 10% 이상이라는 공매도 리포트 공개</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">오라클 (ORCL)</span><span class="mv-t">소프트웨어</span><span class="mv-p down">−9.44%</span></div><div class="mv-r">오픈AI 매출 정체 보도에 6,640억달러 수주잔고 신뢰가 흔들려 3년 최저가<br>5년물 CDS 프리미엄 388bp로 사상 최고</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">AMD (AMD)</span><span class="mv-t">반도체</span><span class="mv-p down">−8.02%</span></div><div class="mv-r">오픈AI 4분기 매출 목표 20% 미달 보도로 AI 가속기 수요 눈높이 하향</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">가이드와이어소프트웨어 (GWRE)</span><span class="mv-p down">−7.95%</span></div><div class="mv-r">회계 1분기 실적은 상회했으나 2분기 매출 가이던스 4억300만~4억900만달러로 컨센서스(4억1,830만달러) 하회<br>연간 매출 전망 범위도 하향 — CFO는 AI 효율화·프로젝트 시점 요인이라고 설명</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">브로드컴 (AVGO)</span><span class="mv-t">반도체</span><span class="mv-p down">−7.82%</span></div><div class="mv-r">12/9 실적 발표를 앞두고 맞춤형 AI 칩 수주 전망이 되돌려짐 — 오픈AI 매출 미달 보도</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">엔비디아 (NVDA)</span><span class="mv-t">반도체</span><span class="mv-p down">−7.81%</span></div><div class="mv-r">세마포, 3분기 10-Q 제출 기한(12/4) 초과 예상 보도 — 2006년 이후 첫 분기보고서 지연<br>전일 젠슨 황 CEO 상원 청문회 직후</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">인텔 (INTC)</span><span class="mv-t">반도체</span><span class="mv-p down">−7.22%</span></div><div class="mv-r">오픈AI 매출 미달 보도로 AI 설비투자 둔화 우려 — 파운드리 수주 기대 후퇴</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">GE버노바 (GEV)</span><span class="mv-t">전력설비</span><span class="mv-p down">−6.68%</span></div><div class="mv-r">로스차일드앤코 리드번, 투자의견 Neutral·목표가 $1,200→$590으로 하향<br>2030년대까지 가스터빈 공급과잉이 이어진다는 근거</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">마이크로소프트 (MSFT)</span><span class="mv-t">소프트웨어</span><span class="mv-p down">−3.66%</span></div><div class="mv-r">오픈AI 매출 정체 보도로 애저 AI 매출 기대 하향 — AI 대형주 중 낙폭 최대</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">테슬라 (TSLA)</span><span class="mv-t">자동차</span><span class="mv-p down">−3.32%</span></div><div class="mv-r">전일 주주총회서 머스크 CEO가 사이버캡 내 승객 행태를 문제 삼은 발언이 보도<br>AI 대형주 동반 조정</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">알파벳 (GOOGL)</span><span class="mv-t">광고·소셜</span><span class="mv-p down">−2.17%</span></div><div class="mv-r">AI·암호체계 전환 우려에 빅테크 전반 차익 실현(장 전 2~2.5% 하락 보도)</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 양자컴퓨팅 동반 하락</span></div><div class="mv-r">리게티&nbsp;<span class="down">−11.26%</span> · 디웨이브&nbsp;<span class="down">−10.62%</span> · 아이온큐&nbsp;<span class="down">−10.54%</span> · 퀀텀컴퓨팅&nbsp;<span class="down">−9.34%</span> · 인플렉션&nbsp;<span class="down">−9.01%</span> · 퀀티뉴엄&nbsp;<span class="down">−8.25%</span> · 아르킷&nbsp;<span class="down">−8.18%</span> · 실SQ&nbsp;<span class="down">−4.53%</span><br>'오픈AI가 P=BQP를 증명했다'는 미확인 소문(오픈AI 부인) + 직전 나흘 40% 급등분 차익 실현</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 반도체장비 동반 하락</span></div><div class="mv-r">테라다인&nbsp;<span class="down">−7.58%</span> · 램리서치&nbsp;<span class="down">−6.85%</span> · 엔테그리스&nbsp;<span class="down">−6.69%</span> · 어플라이드머티리얼즈&nbsp;<span class="down">−6.53%</span> · MKS인스트루먼트&nbsp;<span class="down">−6.47%</span> · KLA&nbsp;<span class="down">−5.60%</span> · 시놉시스&nbsp;<span class="down">−4.58%</span> · 노바&nbsp;<span class="down">−4.55%</span> · 케이던스&nbsp;<span class="down">−4.44%</span> · ASML&nbsp;<span class="down">−3.28%</span><br>오픈AI 매출 미달 보도로 2027년 AI 설비투자 전망이 흔들려 전공정 발주 기대가 후퇴</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 반도체·메모리 동반 하락</span></div><div class="mv-r">사이타임&nbsp;<span class="down">−10.20%</span> · 크레도테크&nbsp;<span class="down">−9.95%</span> · 타워세미컨덕터&nbsp;<span class="down">−8.25%</span> · 모놀리식파워&nbsp;<span class="down">−8.12%</span> · 아스테라랩스&nbsp;<span class="down">−7.39%</span> · 온세미컨덕터&nbsp;<span class="down">−7.21%</span> · 셈테크&nbsp;<span class="down">−7.06%</span> · 시게이트&nbsp;<span class="down">−6.63%</span> · 마이크로칩&nbsp;<span class="down">−6.49%</span> · NXP&nbsp;<span class="down">−6.35%</span> · 글로벌파운드리&nbsp;<span class="down">−6.15%</span> · 마벨&nbsp;<span class="down">−5.91%</span> · 슈퍼마이크로&nbsp;<span class="down">−5.40%</span> · TSMC&nbsp;<span class="down">−4.69%</span> · 마이크론&nbsp;<span class="down">−4.47%</span> · UMC&nbsp;<span class="down">−4.35%</span> · 아나로그디바이스&nbsp;<span class="down">−4.32%</span> · 웨스턴디지털&nbsp;<span class="down">−4.29%</span> · ASE테크놀로지&nbsp;<span class="down">−4.26%</span> · 텍사스인스트루먼트&nbsp;<span class="down">−4.22%</span> · 퀄컴&nbsp;<span class="down">−4.18%</span><br>오픈AI 연환산 매출 500억달러 정체 보도 + 엔비디아 10-Q 지연 보도가 겹쳐 AI 칩 수요 전제가 흔들림</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 가상자산 동반 하락</span></div><div class="mv-r">스트래티지&nbsp;<span class="down">−9.24%</span> · 코인베이스&nbsp;<span class="down">−6.22%</span> · 로빈후드&nbsp;<span class="down">−5.66%</span><br>NSA의 양자내성암호 전환 가속 권고 후 비트코인이 4만달러대로 추락 — 스트래티지 보유 85만2,500BTC 평가손 확대</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 원전 동반 하락</span></div><div class="mv-r">나노뉴클리어&nbsp;<span class="down">−13.96%</span> · 오클로&nbsp;<span class="down">−13.03%</span> · 뉴스케일파워&nbsp;<span class="down">−8.95%</span> · 센트루스에너지&nbsp;<span class="down">−8.20%</span> · 에너지퓨얼스&nbsp;<span class="down">−7.40%</span> · 콘스텔레이션에너지&nbsp;<span class="down">−5.86%</span> · 우라늄에너지&nbsp;<span class="down">−5.59%</span><br>BofA가 12/1 오클로 목표가를 50% 내린 데 이어 오픈AI 매출 미달 보도로 AI 전력 수요 전망이 후퇴</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 서버·클라우드 동반 하락</span></div><div class="mv-r">네비우스&nbsp;<span class="down">−11.49%</span> · 셀레스티카&nbsp;<span class="down">−10.90%</span> · 플렉스&nbsp;<span class="down">−7.69%</span> · 에버퓨어&nbsp;<span class="down">−5.79%</span> · 델&nbsp;<span class="down">−5.59%</span><br>오픈AI 연환산 매출 500억달러 정체 보도로 네오클라우드의 단일 고객 의존도가 부각</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 광통신·네트워크 동반 하락</span></div><div class="mv-r">패브리넷&nbsp;<span class="down">−10.47%</span> · 코히런트&nbsp;<span class="down">−9.53%</span> · MACOM&nbsp;<span class="down">−8.67%</span> · 루멘텀&nbsp;<span class="down">−5.68%</span> · 코닝&nbsp;<span class="down">−5.60%</span> · 시에나&nbsp;<span class="down">−5.25%</span><br>AI 데이터센터 광모듈 수요 전제가 흔들린 가운데 ST마이크로의 PICadvanced 인수로 경쟁 부담도 거론</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 전력기기·데이터센터설비 동반 하락</span></div><div class="mv-r">버티브&nbsp;<span class="down">−6.81%</span> · 이니오&nbsp;<span class="down">−5.88%</span> · 컴포트시스템즈&nbsp;<span class="down">−5.40%</span> · 블룸에너지&nbsp;<span class="down">−5.14%</span> · 엔벤트&nbsp;<span class="down">−5.13%</span> · 탈렌에너지&nbsp;<span class="down">−4.39%</span><br>리드번의 GE버노바 가스터빈 공급과잉 지적 + 오픈AI 매출 미달 보도로 데이터센터 증설 속도에 의문</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">SK하이닉스 ADR (SKHY)</span><span class="mv-t">반도체</span><span class="mv-p down">−5.77%</span></div><div class="mv-r">20시 −6.10% → 미장 종가 −5.77% · 한국장 마감 후 +0.36%<br>오픈AI 매출 미달 보도에 AI 메모리 수요 전망이 되돌려짐</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">발표된 지표</div>
+    <table class="tbl">
+      <tr><th>지표</th><th>결과</th><th>예상</th></tr>
+      <tr><td>비농업 신규고용</td><td class="num"><span class="down">−6천명</span></td><td class="num">+9.2만명</td></tr>
+      <tr><td>실업률</td><td class="num"><span class="up">4.0%</span></td><td class="num">4.1%</td></tr>
+      <tr><td>시간당 평균임금 (전월비)</td><td class="num">0.2%</td><td class="num">0.3%</td></tr>
+      <tr><td>미시간 소비심리</td><td class="num"><span class="up">55.7</span></td><td class="num">53.4</td></tr>
+      <tr><td>미시간 1년 기대인플레</td><td class="num">3.5%</td><td class="num">3.5%</td></tr>
+      <tr><td>미시간 5년 기대인플레</td><td class="num"><span class="up">3.2%</span></td><td class="num">3.3%</td></tr>
+    </table>
+
+    <div class="divide"></div>
+    <div class="lbl">미국장 주요 일정 (한국시간)</div>
+    <table class="tbl" style="margin-bottom:8px;">
+      <tr><th>구분</th><th>내용</th><th>일시</th></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>NY연은 기대인플레</td><td>12/8 (화) 01:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>고용보고서(비농업)</td><td>12/8 (화) 22:30</td></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>BHP (BHP)</td><td>12/8 (화)</td></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>룰루레몬 (LULU) — 소비 가늠자</td><td>12/8 (화)</td></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>브로드컴 (AVGO) — AI 맞춤칩</td><td>12/9 (수)</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>FOMC</td><td>12/10 (목) 04:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>소비자물가지수(CPI)</td><td>12/10 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>신규 실업수당청구</td><td>12/10 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>코스트코 (COST)</td><td>12/10 (목)</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>연준 굴스비 발언</td><td>12/11 (금) 23:40</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>연준 바킨(Barkin) 발언</td><td>12/11 (금) 23:40</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>연준 쿡 발언</td><td>12/12 (토) 04:00</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>연준 월러 발언</td><td>12/12 (토) 04:00</td></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>오라클 (ORCL)</td><td>12/14 (월)</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>생산자물가지수(PPI)</td><td>12/15 (화) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>소매판매</td><td>12/16 (수) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>미시간 기대인플레</td><td>12/19 (토) 00:00</td></tr>
+    </table>
+    <div class="sched">
+      · IPO: 이번 주 예정된 대형 IPO 없음<br>
+      · 12/5~6 주말 휴장 — 미국 시장 수치는 12/4(금) 종가 기준<br>
+      · 엔비디아 3분기 10-Q: 지연 통지서 제출로 5일 연장 — 제출 시점은 미확정(보도 기준)
+    </div>
+  </div>
+
+  <div class="foot">경제 브리핑 · 매일 오전 7시</div>
+</div>
+</body>
+</html>
