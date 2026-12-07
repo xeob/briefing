@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
@@ -72,16 +72,19 @@
    "0.3": "m/m"
   },
   "2026-12-07|consumer credit": {
-   "14.2B": "m/m"
+   "14.2B": "m/m",
+   "12.6B": "m/m"
   },
   "2026-12-08|revised nonfarm productivity": {
-   "4.3": "q/q"
+   "4.3": "q/q",
+   "4.5": "q/q"
   },
   "2026-12-08|revised unit labor costs": {
    "-1.4": "q/q"
   },
   "2026-12-09|final wholesale inventories": {
-   "0.9": "m/m"
+   "0.9": "m/m",
+   "0.8": "m/m"
   },
   "2026-12-10|core cpi": {
    "0.2": "m/m",
@@ -93,18 +96,6 @@
   }
  },
  "events": [
-  {
-   "date": "2026-12-08",
-   "time": "01:00",
-   "title": "NY연은 기대인플레",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "기대인플레",
-    "연은"
-   ]
-  },
   {
    "date": "2026-12-08",
    "time": "22:30",
