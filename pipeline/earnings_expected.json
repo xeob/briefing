@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-08 06:42",
+ "generated_kst": "2026-12-09 06:41",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
   {
@@ -78,7 +78,7 @@
    "date": "2026-12-09",
    "symbol": "AVGO",
    "name_ko": "브로드컴",
-   "cap_b": 1514.1,
+   "cap_b": 1480.9,
    "tier": "반도체",
    "eps_forecast": "$3.45"
   },
@@ -86,7 +86,7 @@
    "date": "2026-12-10",
    "symbol": "COST",
    "name_ko": "코스트코",
-   "cap_b": 489.7,
+   "cap_b": 486.0,
    "tier": "메가캡",
    "eps_forecast": "$4.90"
   },
@@ -94,7 +94,7 @@
    "date": "2026-12-14",
    "symbol": "ORCL",
    "name_ko": "오라클",
-   "cap_b": 294.9,
+   "cap_b": 286.7,
    "tier": "메가캡",
    "eps_forecast": "$1.56"
   }
