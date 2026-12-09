@@ -1,14 +1,9 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
  "ff_variants": {
-  "2026-11-18|pending home sales": {
-   "-2.3": "m/m",
-   "-1.8": "m/m",
-   "-2.0": "m/m"
-  },
   "2026-11-19|cb leading index": {
    "0.0": "m/m"
   },
@@ -79,20 +74,6 @@
   }
  },
  "events": [
-  {
-   "date": "2026-12-10",
-   "time": "04:00",
-   "title": "FOMC",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "FOMC",
-    "의사록",
-    "연준",
-    "금리"
-   ]
-  },
   {
    "date": "2026-12-10",
    "time": "22:30",
