@@ -1,12 +1,9 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "offset_used": 1,
  "coverage_days": 13,
  "auto_refreshed": true,
  "ff_variants": {
-  "2026-11-19|cb leading index": {
-   "0.0": "m/m"
-  },
   "2026-11-24|hpi": {
    "0.2": "m/m"
   },
@@ -74,30 +71,6 @@
   }
  },
  "events": [
-  {
-   "date": "2026-12-10",
-   "time": "22:30",
-   "title": "소비자물가지수(CPI)",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "CPI",
-    "소비자물가"
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "time": "22:30",
-   "title": "신규 실업수당청구",
-   "impact": "High",
-   "cat": "지표",
-   "src": "static",
-   "keywords": [
-    "실업수당",
-    "신규 실업"
-   ]
-  },
   {
    "date": "2026-12-11",
    "time": "23:40",
@@ -187,6 +160,29 @@
    "keywords": [
     "기대인플레",
     "미시간"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "22:30",
+   "title": "PCE 물가지수",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "PCE"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "22:30",
+   "title": "GDP",
+   "impact": "High",
+   "cat": "지표",
+   "src": "static",
+   "keywords": [
+    "GDP",
+    "성장률"
    ]
   }
  ]
