@@ -1,15 +1,7 @@
 {
- "generated_kst": "2026-12-11 06:40",
+ "generated_kst": "2026-12-12 06:35",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-01",
-   "symbol": "MRVL",
-   "name_ko": "마벨",
-   "cap_b": 123.2,
-   "tier": "반도체",
-   "eps_forecast": "$0.79"
-  },
   {
    "date": "2026-12-02",
    "symbol": "BMO",
@@ -86,7 +78,7 @@
    "date": "2026-12-14",
    "symbol": "ORCL",
    "name_ko": "오라클",
-   "cap_b": 300.4,
+   "cap_b": 292.6,
    "tier": "메가캡",
    "eps_forecast": "$1.56"
   },
@@ -94,7 +86,7 @@
    "date": "2026-12-15",
    "symbol": "BHP",
    "name_ko": "BHP Group Limited",
-   "cap_b": 194.6,
+   "cap_b": 190.3,
    "tier": "대형주",
    "eps_forecast": ""
   },
@@ -102,7 +94,7 @@
    "date": "2026-12-17",
    "symbol": "ACN",
    "name_ko": "Accenture plc",
-   "cap_b": 163.5,
+   "cap_b": 161.0,
    "tier": "대형주",
    "eps_forecast": "$3.90"
   },
@@ -110,15 +102,15 @@
    "date": "2026-12-17",
    "symbol": "MU",
    "name_ko": "마이크론",
-   "cap_b": 837.2,
+   "cap_b": 804.0,
    "tier": "반도체",
-   "eps_forecast": "$37.95"
+   "eps_forecast": "$38.01"
   },
   {
    "date": "2026-12-17",
    "symbol": "NKE",
    "name_ko": "나이키",
-   "cap_b": 52.4,
+   "cap_b": 50.6,
    "tier": "가늠자",
    "eps_forecast": "$0.36"
   }
