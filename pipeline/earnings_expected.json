@@ -1,39 +1,7 @@
 {
- "generated_kst": "2026-12-12 06:35",
+ "generated_kst": "2026-12-13 06:39",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-02",
-   "symbol": "BMO",
-   "name_ko": "몬트리올은행",
-   "cap_b": 110.5,
-   "tier": "대형주",
-   "eps_forecast": "$2.66"
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "BNS",
-   "name_ko": "노바스코샤은행",
-   "cap_b": 103.8,
-   "tier": "대형주",
-   "eps_forecast": "$1.54"
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "CRM",
-   "name_ko": "세일즈포스",
-   "cap_b": 159.3,
-   "tier": "대형주",
-   "eps_forecast": "$2.41"
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "SNOW",
-   "name_ko": "Snowflake Inc.",
-   "cap_b": 102.7,
-   "tier": "대형주",
-   "eps_forecast": "($0.32)"
-  },
   {
    "date": "2026-12-03",
    "symbol": "RY",
