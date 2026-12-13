@@ -1,23 +1,7 @@
 {
- "generated_kst": "2026-12-13 06:39",
+ "generated_kst": "2026-12-14 06:35",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-03",
-   "symbol": "RY",
-   "name_ko": "캐나다왕립은행",
-   "cap_b": 256.8,
-   "tier": "메가캡",
-   "eps_forecast": "$2.94"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "TD",
-   "name_ko": "토론토도미니언",
-   "cap_b": 188.3,
-   "tier": "대형주",
-   "eps_forecast": "$1.76"
-  },
   {
    "date": "2026-12-08",
    "symbol": "LULU",
