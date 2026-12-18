@@ -1,15 +1,7 @@
 {
- "generated_kst": "2026-12-18 06:37",
+ "generated_kst": "2026-12-19 06:37",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-08",
-   "symbol": "LULU",
-   "name_ko": "룰루레몬",
-   "cap_b": 10.8,
-   "tier": "가늠자",
-   "eps_forecast": "$0.99"
-  },
   {
    "date": "2026-12-09",
    "symbol": "AVGO",
