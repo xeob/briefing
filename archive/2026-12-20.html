@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제 브리핑</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1a1a19; --sub:#63625d; --muted:#9a9992;
+  --border:#e6e5e1; --up:#0a7d33; --down:#d21c1c; --accent:#2f6fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181817; --card:#242422; --text:#f0efec; --sub:#a7a6a0; --muted:#77766f;
+    --border:#38372f; --up:#3fb950; --down:#f5564a; --accent:#5a9bf0; }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 24px;}
+a{color:inherit;text-decoration:none;}
+
+.head{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;}
+.head-title{font-size:20px;font-weight:600;}
+.head-date{font-size:13px;color:var(--muted);}
+.head-sub{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;}
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);}
+.sec-note{font-size:11px;color:var(--muted);}
+
+/* 뉴스 */
+.field{margin-bottom:11px;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;}
+.t-pol{color:#d21c1c;background:rgba(210,28,28,.12);}
+.t-eco{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-wor{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.t-it{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.t-ind{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ind{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.s-fed{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.s-earn{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ipo{color:#0a7d33;background:rgba(10,125,51,.13);}
+.s-etc{color:var(--muted);background:var(--bg);}
+.heads{margin-top:5px;font-size:13.5px;line-height:1.85;}
+
+/* 키워드 (설명은 키워드 아래 줄바꿈) */
+.kw{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.kw-n{font-size:13px;font-weight:600;color:var(--sub);width:13px;flex-shrink:0;}
+.kw-t{font-size:14px;font-weight:600;}
+.kw-d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* 미국시장 */
+.sum{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.5;text-align:justify;text-justify:inter-ideograph;}
+.cmt{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55;text-align:justify;text-justify:inter-ideograph;}
+.divide{border-top:0.5px solid var(--border);margin:11px 0;}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.idx{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.idx-name{font-size:12px;color:var(--sub);margin-bottom:3px;}
+.idx-val{font-size:17px;font-weight:600;}
+.idx-chg{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap;}
+.up{color:var(--up);} .down{color:var(--down);}
+.nf{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:10px;background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.nf-name{font-size:12px;color:var(--sub);}
+.nf-r{display:flex;align-items:baseline;gap:8px;white-space:nowrap;}
+.nf-val{font-size:17px;font-weight:600;}
+.nf-chg{font-size:12px;font-weight:600;}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.chip{font-size:11px;text-align:center;background:var(--bg);border:0.5px solid var(--border);padding:4px 4px 5px;border-radius:12px;line-height:1.3;}
+.chip .cn{display:block;font-size:10px;color:var(--muted);}
+.chip .cv{display:block;white-space:nowrap;font-weight:600;}
+.chip .cd{font-weight:400;font-size:10.5px;}
+.t-strong{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-weak{color:#d21c1c;background:rgba(210,28,28,.12);}
+.sector-names{margin-top:5px;font-size:13.5px;line-height:1.6;}
+.sector-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.mv{margin-bottom:9px;}
+.mv-h{display:flex;align-items:baseline;gap:8px;}
+.mv-n{font-size:14px;font-weight:600;}
+.mv-p{font-size:13px;font-weight:600;}
+.ah-p{font-size:12.5px;font-weight:600;}
+.mv-t{font-size:11px;color:var(--muted);white-space:nowrap;}
+.mv-r{font-size:12px;color:var(--sub);line-height:1.5;}
+.sched{font-size:12.5px;color:var(--sub);line-height:1.75;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:2px 8px 6px 0;border-bottom:0.5px solid var(--border);}
+.tbl td{padding:7px 8px 7px 0;border-bottom:0.5px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{font-weight:600;}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;}
+@media (max-width:430px){
+  .wrap{padding:16px 12px 20px;}
+  .heads{font-size:13px;}
+  .idx-val{font-size:15px;}
+  .idx-chg{font-size:10.5px;}
+  .nf{gap:32px;} .nf-val{font-size:15px;} .nf-chg{font-size:10.5px;}
+  .tbl{font-size:11px;}
+  .tbl td{padding:6px 6px 6px 0;}
+  .mv-r{font-size:11.5px;}
+  .cmt{font-size:12px;}
+  .sum{font-size:13px;}
+  .sched{font-size:12px;}
+  .kw-d{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="head-row">
+      <span class="head-title">경제 브리핑</span>
+      <span class="head-date">2026.12.20 (일)</span>
+    </div>
+    <p class="head-sub">전일 15:20 ~ 당일 06:30 자료를 바탕으로 제작되었습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">주요 뉴스</span></div>
+    <div class="field"><span class="tag t-pol">정치</span>
+      <div class="heads">
+        · <a href="https://n.news.naver.com/mnews/article/421/0009354558">李대통령, 안보 협의 물꼬…무역적자 숙제 안고 귀국</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/018/0006428067">무역적자 꺼낸 트럼프…통상본부장 방미에 공정위도 합류</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/023/0004016383">미군 철수 거론한 트럼프…미·중·북 비밀외교 재연되나</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/003/0014394286">국힘, 이번주 '한동훈 징계' 분수령…내홍 불가피</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-eco">경제</span>
+      <div class="heads">
+        · <a href="https://n.news.naver.com/mnews/article/366/0001212743">산타랠리 마지막 시험대…韓 수출·美 PCE에 쏠린 눈</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/001/0016509329">마이크론, 미국 첫 HBM 패키징공장…韓 장비업계 새 기회</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/001/0016509352">AI 투자붐 지속이 '돈줄죄기' 근거…딜레마 직면한 증시</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/001/0016509313">토지거래허가구역 6개월 연장…월세 부담 커지나</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-wor">세계</span>
+      <div class="heads">
+        · <a href="https://n.news.naver.com/mnews/article/052/0002449176">미, AI 칩 유출 47곳 추가 제재…일본 기업 3곳 포함</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/660/0000123987">엔비디아 이사회 "젠슨 황 복귀 불가피"…의회 서한</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/018/0006428063">美 국방수권법 65년 만의 무산 위기…이란 전쟁 교착</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/001/0016509277">이란 "호르무즈서 하루 새 유조선 4척 폭발"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-it">IT</span>
+      <div class="heads">
+        · <a href="https://n.news.naver.com/mnews/article/003/0014394289">AI 암호 위협에 美 NSA·빅테크 '화들짝'…네이버는 선제 대비</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/018/0006428065">美, 중국 유출 AI 반도체 작동 차단 추진…GPU까지 통제</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/009/0005780111">해킹범 징역 최대 20년…피해 은닉 기업엔 매출 3% 과징금</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/138/0002252706">4대 은행 뚫리고 행안부 'AI 실험실'도 해킹</a>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-ind">산업</span>
+      <div class="heads">
+        · <a href="https://n.news.naver.com/mnews/article/138/0002252708">사상 최대 실적 쓴 K-반도체…HBM4·비메모리 승부수</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/092/0002450272">원익머트리얼즈, SK하이닉스와 EUV 주석 박막 특허 공동출원</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/366/0001212747">韓은 수주 무산, 日은 손실…크루즈선 양산 나선 中</a><br>
+        · <a href="https://n.news.naver.com/mnews/article/366/0001212751">이마트, 다시 부동산에 1조원 투자하는 이유</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">핫한 키워드 Top 3</span></div>
+    <div class="kw"><span class="kw-n">1</span><div><div class="kw-t">한미정상회담·무역적자</div><div class="kw-d">마러라고 회담에서 트럼프가 무역적자와 주한미군을 다시 협상 카드로 꺼내며 통상 압박이 재점화. 통상본부장 방미에 공정위 국장까지 합류했다.</div></div></div>
+    <div class="kw"><span class="kw-n">2</span><div><div class="kw-t">양자내성암호(PQC)</div><div class="kw-d">JP모건이 2027년 7월까지 핵심 시스템을 양자내성암호로 바꾸겠다는 보도에 미국 양자·보안주가 동반 급등. 국내 금융·포털의 대응 수준도 도마에 올랐다.</div></div></div>
+    <div class="kw" style="margin-bottom:0;"><span class="kw-n">3</span><div><div class="kw-t">마이크론·HBM</div><div class="kw-d">사상 최대 분기 매출에도 주가는 6% 급락. 동시에 미국 내 첫 HBM 패키징 공장 계획이 알려지며 국내 장비·메모리 업계 영향에 관심이 쏠렸다.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">미국 시장</span><span class="sec-note">12/19(토) 휴장 · 수치는 직전 거래일 12/18(금) 종가</span></div>
+    <p class="sum">양자내성암호 보도에 양자·보안주 폭등, 3대 지수 사흘 연속 상승 — 메모리만 역주행.</p>
+    <p class="cmt">3대 지수가 나란히 사흘 연속 올랐다. S&amp;P 500은 11개 전 업종이 상승했고 주간으로 나스닥 +5.5%, S&amp;P +3.3%를 기록했다. 업종별로는 커뮤니케이션(+2.6%)·에너지(+2.3%)·경기소비재(+2.0%)가 앞섰는데, 카니발의 배당 33% 인상과 다든의 가이던스 상향이 소비 쪽 분위기를 받쳤다. 애플 한 종목이 S&amp;P 상승분의 14.6%를 메웠고 애플·마이크로소프트·엔비디아·테슬라·아마존 5개가 45.1%를 채웠다. 이날은 쿼드러플 위칭과 지수 리밸런싱이 겹쳐 마감 직전 거래가 특히 컸고, VIX는 17.39로 14.67% 떨어졌다.<br><br>장을 끌어올린 핵심 재료는 암호 이슈였다. 로이터는 JP모건이 2027년 7월 1일까지 핵심 시스템을 양자내성암호(PQC)로 전환할 계획이며, 다이먼 CEO가 12월 초 다른 은행 CEO들과 양자컴퓨팅의 데이터 위협을 논의했다고 전했다. 12월 2일 NSA·CISA·국가사이버국장실이 국가안보시스템의 PQC 전환 가속을 촉구한 공동성명에 이은 두 번째 방아쇠로, 양자컴퓨팅과 사이버보안 업종이 함께 급등했다. 다만 번스타인 등은 당장 매출 증가로 이어지기엔 이르다며 기대가 앞섰다고 지적했다.<br><br>메모리만 거꾸로 갔다. 마이크론은 FQ1 매출 636억달러로 사상 최대, 조정 EPS $39.93(예상 $38.44)로 모두 상회하고 자사주 360억달러를 추가 승인했는데도 6.22% 내렸다. 2분기 매출 가이던스 680억±15억달러가 평균 전망은 넘었지만 가장 공격적인 눈높이엔 못 미쳤고, 급등 뒤 차익 매물이 겹치며 장중 11%까지 밀렸다. 샌디스크·크레도·웨스턴디지털이 동반 하락해 필라델피아 반도체는 +0.14%에 그쳤고, SK하이닉스 ADR도 3.33% 내렸다.<br><br>지표와 정책은 우호적이었다. 미시간대 12월 소비자심리 확정치가 56.4(예상 55.7·11월 51.5)로 10개월 최고를 찍었고, 1년 기대인플레가 3.7%→3.5%, 5년이 3.3%→3.2%로 함께 내려 물가 기대가 꺾였다. 일본은행은 기준금리를 1.25%에서 1.50%로 올렸고(7대 2), 미 상무부는 AI 칩 유출과 관련해 중국·인도네시아 등 47개 기관을 수출통제 명단에 추가했다. 나이키는 2분기 매출이 11% 줄고 중화권이 29% 급감해 6.65% 하락했다.</p>
+
+    <div class="divide"></div>
+    <div class="idx-grid">
+      <div class="idx"><div class="idx-name">다우</div><div class="idx-val">49,574.63</div><div class="idx-chg up">▲ +600.84 (+1.23%)</div></div>
+      <div class="idx"><div class="idx-name">나스닥</div><div class="idx-val">24,888.18</div><div class="idx-chg up">▲ +468.00 (+1.92%)</div></div>
+      <div class="idx"><div class="idx-name">S&amp;P 500</div><div class="idx-val">7,301.33</div><div class="idx-chg up">▲ +104.73 (+1.46%)</div></div>
+      <div class="idx"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">10,194.41</div><div class="idx-chg up">▲ +14.38 (+0.14%)</div></div>
+    </div>
+    <div class="nf"><span class="nf-name">코스피200 야간선물</span><span class="nf-r"><span class="nf-val">791.60</span><span class="nf-chg up">▲ +1.16%</span></span></div>
+
+    <div class="divide"></div>
+    <div class="lbl">시장 지표</div>
+    <div class="chips">
+      <span class="chip"><span class="cn">美10년물</span><span class="cv">4.979% <span class="cd up">+0.16%</span></span></span><span class="chip"><span class="cn">달러인덱스</span><span class="cv">106.29 <span class="cd up">+0.23%</span></span></span><span class="chip"><span class="cn">원/달러</span><span class="cv">1,347.0 <span class="cd up">+0.61%</span></span></span>
+      <span class="chip"><span class="cn">WTI</span><span class="cv">$81.25 <span class="cd down">−0.32%</span></span></span><span class="chip"><span class="cn">BTC</span><span class="cv">$47,164 <span class="cd up">+3.20%</span></span></span><span class="chip"><span class="cn">금</span><span class="cv">$3,677.9 <span class="cd down">−1.52%</span></span></span>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">섹터</div>
+    <div class="field"><span class="tag t-strong">강세</span>
+      <div class="sector-names">양자컴퓨팅&nbsp;<span class="up">+11.80%</span> · 사이버보안&nbsp;<span class="up">+5.82%</span></div>
+      <div class="sector-note">JP모건 2027년 7월 양자내성암호 전환 보도에 동반 급등</div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-weak">약세</span>
+      <div class="sector-names">반도체·메모리&nbsp;<span class="down">−3.33%</span></div>
+      <div class="sector-note">마이크론 최대 실적에도 가이던스가 최고 눈높이 미달</div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급등</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">아르킷 퀀텀 (ARQQ)</span><span class="mv-t">양자</span><span class="mv-p up">+25.55%</span></div><div class="mv-r">연간 실적 발표 — 매출 99만달러(전년 53만달러)<br>FY27 성장 변곡점 전망 · 보유 현금 5,100만달러</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">앤트로픽 (ANT)</span><span class="mv-p up">+12.78%</span></div><div class="mv-r">12/21 나스닥100 편입 발효를 앞두고 $155.07 사상 최고 종가<br>시가총액 2조달러 돌파 · 11월 상장 이후 최고치</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">앱러빈 (APP)</span><span class="mv-t">광고·소셜</span><span class="mv-p up">+9.25%</span></div><div class="mv-r">니덤 목표가 $475→$550 상향 · 에버코어 $540→$600 상향<br>크리테오 인수 추진에 대한 재평가</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">카니발 (CCL)</span><span class="mv-t">여행·레저</span><span class="mv-p up">+6.51%</span></div><div class="mv-r">4분기 실적 발표 · 배당 33% 인상<br>와인스타인 CEO "예약이 2028년까지" — 2027 EPS 가이던스 $2.50은 전망 하회</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">다든 (DRI)</span><span class="mv-t">소매</span><span class="mv-p up">+5.99%</span></div><div class="mv-r">분기 매출은 예상 소폭 상회 · 이익은 하회<br>연간 매출 가이던스 하단 상향 · 우버이츠 독점 배달 제휴</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">뉴코 (NUE)</span><span class="mv-t">금속·광업</span><span class="mv-p up">+5.10%</span></div><div class="mv-r">웰스파고 목표가 $311로 상향(투자의견 유지)<br>4분기 이익이 전년의 4배를 넘을 것으로 자체 전망 — 철강가 상승</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">테슬라 (TSLA)</span><span class="mv-t">자동차</span><span class="mv-p up">+4.60%</span></div><div class="mv-r">시포트리서치 목표가 $475→$483 상향(매수 유지)<br>캘리포니아 무인 시험운행 허가 신청 — 로보택시 기대</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">마이크로소프트 (MSFT)</span><span class="mv-t">소프트웨어</span><span class="mv-p up">+2.95%</span></div><div class="mv-r">AI를 쓴 해킹에 대한 방어 강화 방침이 부각<br>5개 대형주가 S&amp;P 상승분의 45%를 채운 기술주 반등장</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">애플 (AAPL)</span><span class="mv-p up">+2.75%</span></div><div class="mv-r">혼자 S&amp;P 500 상승분의 14.6%를 기여하며 지수 최대 견인<br>11개 전 업종이 오른 사흘째 매수 확산</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">엔비디아 (NVDA)</span><span class="mv-t">반도체</span><span class="mv-p up">+2.50%</span></div><div class="mv-r">메모리를 뺀 칩주 전반으로 매수가 번진 기술주 반등</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 양자컴퓨팅 동반 상승</span></div><div class="mv-r">리게티컴퓨팅&nbsp;<span class="up">+17.42%</span> · 퀀티뉴엄&nbsp;<span class="up">+16.24%</span> · 실SQ&nbsp;<span class="up">+12.41%</span> · 디웨이브퀀텀&nbsp;<span class="up">+11.80%</span> · 아이온큐&nbsp;<span class="up">+11.10%</span> · 퀀텀컴퓨팅&nbsp;<span class="up">+9.77%</span> · 인플렉션&nbsp;<span class="up">+4.92%</span><br>로이터 — JP모건, 2027년 7월까지 핵심 시스템 양자내성암호 전환 목표</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 사이버보안 동반 상승</span></div><div class="mv-r">루브릭&nbsp;<span class="up">+9.67%</span> · 넷스코프&nbsp;<span class="up">+9.02%</span> · 테너블&nbsp;<span class="up">+7.83%</span> · 래피드7&nbsp;<span class="up">+7.39%</span> · 세일포인트&nbsp;<span class="up">+6.66%</span> · 퀄리스&nbsp;<span class="up">+6.50%</span> · 센티넬원&nbsp;<span class="up">+6.08%</span> · 아카마이&nbsp;<span class="up">+6.00%</span> · 크라우드스트라이크&nbsp;<span class="up">+5.82%</span> · 지스케일러&nbsp;<span class="up">+5.78%</span> · 포티넷&nbsp;<span class="up">+5.76%</span> · 체크포인트&nbsp;<span class="up">+5.58%</span> · 옥타&nbsp;<span class="up">+5.22%</span> · 팔로알토네트웍스&nbsp;<span class="up">+4.61%</span><br>12/2 NSA·CISA 공동성명에 이어 JP모건이 전환 시한을 공개</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 원전 동반 상승</span></div><div class="mv-r">뉴스케일파워&nbsp;<span class="up">+15.67%</span> · 나노뉴클리어&nbsp;<span class="up">+14.20%</span> · 오클로&nbsp;<span class="up">+8.26%</span> · 센트러스에너지&nbsp;<span class="up">+7.53%</span> · 에너지퓨얼스&nbsp;<span class="up">+5.91%</span><br>DOE 마이크로원자로 MARVEL이 12/17 아이다호국립연구소에서 임계 도달</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급락</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">나이키 (NKE)</span><span class="mv-p down">−6.65%</span></div><div class="mv-r">2분기 매출 110억달러(−11%) · EPS $0.37로 예상 하회<br>중화권 매출 −29% · 블룸버그 "채용 동결·출장 축소" 보도</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">마이크론 (MU)</span><span class="mv-t">반도체</span><span class="mv-p down">−6.22%</span></div><div class="mv-r">FQ1 매출 636억달러 사상 최대 · 조정 EPS $39.93(예상 $38.44)<br>2분기 가이던스 680억±15억달러가 최고 눈높이엔 미달 — 장중 −11%</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">노보노디스크 (NVO)</span><span class="mv-t">제약</span><span class="mv-p down">−4.28%</span></div><div class="mv-r">FDA, 주 1회 비만치료제 카그리세마(글렘웨이) 승인<br>릴리 임상 비교·자비 부담 할인가에 수익성 우려가 앞섰다</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 반도체·메모리 동반 하락</span></div><div class="mv-r">크레도테크놀로지&nbsp;<span class="down">−4.41%</span> · 샌디스크&nbsp;<span class="down">−4.38%</span><br>마이크론 가이던스가 눈높이에 못 미치며 메모리·고속전송 칩 동반 약세</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">SK하이닉스 ADR (SKHY)</span><span class="mv-t">반도체</span><span class="mv-p down">−3.33%</span></div><div class="mv-r">20시 −5.72% → 미장 종가 −3.33% · 한국장 마감 후 +2.53%<br>마이크론발 메모리 약세 — 한국 마감 뒤 낙폭을 절반 가까이 줄였다</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">발표된 지표</div>
+    <table class="tbl">
+      <tr><th>지표</th><th>결과</th><th>예상</th></tr>
+      <tr><td>미시간 소비자심리지수 (12월 확정)</td><td class="num"><span class="up">56.4</span></td><td class="num">55.7</td></tr>
+      <tr><td>미시간 1년 기대인플레 (12월 확정)</td><td class="num"><span class="up">3.5%</span></td><td class="num">—</td></tr>
+      <tr><td>미시간 5년 기대인플레 (12월 확정)</td><td class="num"><span class="up">3.2%</span></td><td class="num">—</td></tr>
+    </table>
+
+    <div class="divide"></div>
+    <div class="lbl">미국장 주요 일정 (한국시간)</div>
+    <table class="tbl" style="margin-bottom:8px;">
+      <tr><th>구분</th><th>내용</th><th>일시</th></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>앤트로픽 (ANT) 나스닥100 편입 발효</td><td>12/21 (월)</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>한국 12월 1~20일 수출입 (관세청)</td><td>12/21 (월) 09:00</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>중국 12월 대출우대금리(LPR)</td><td>12/21 (월)</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>11월 PCE 물가지수</td><td>12/23 (수) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>3분기 GDP 확정치</td><td>12/23 (수) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>신규 실업수당청구</td><td>12/24 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>미국 증시 조기 폐장 (24일 13:00 ET)</td><td>12/25 (금) 03:00</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>성탄절 미국 증시 휴장</td><td>12/25 (금)</td></tr>
+    </table>
+    <div class="sched">
+      · 12/19(토)·12/20(일) 미국장 휴장 — 일정은 12/21(월)부터<br>
+      · 나스닥 경제·IPO·실적 캘린더 조회 실패 — 일정은 등록부(정적) 기준, 발표 시각은 웹 재확인<br>
+      · 실적: 성탄 연휴 주간 — 향후 7일 시총 1천억달러 이상·경기 가늠자 발표 예정 없음(페이첵스·KB홈 등 중소형만)<br>
+      · 12/22(화) CB 소비자신뢰·12/23(수) 내구재 주문·신규주택판매는 2순위로 표에서 제외
+    </div>
+  </div>
+
+  <div class="foot">경제 브리핑 · 매일 오전 7시</div>
+</div>
+</body>
+</html>

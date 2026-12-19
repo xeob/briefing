@@ -1,15 +1,7 @@
 {
- "generated_kst": "2026-12-19 06:37",
+ "generated_kst": "2026-12-20 06:41",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
  "items": [
-  {
-   "date": "2026-12-09",
-   "symbol": "AVGO",
-   "name_ko": "브로드컴",
-   "cap_b": 1480.9,
-   "tier": "반도체",
-   "eps_forecast": "$3.45"
-  },
   {
    "date": "2026-12-10",
    "symbol": "COST",
