@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제 브리핑</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1a1a19; --sub:#63625d; --muted:#9a9992;
+  --border:#e6e5e1; --up:#0a7d33; --down:#d21c1c; --accent:#2f6fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181817; --card:#242422; --text:#f0efec; --sub:#a7a6a0; --muted:#77766f;
+    --border:#38372f; --up:#3fb950; --down:#f5564a; --accent:#5a9bf0; }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 24px;}
+a{color:inherit;text-decoration:none;}
+
+.head{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;}
+.head-title{font-size:20px;font-weight:600;}
+.head-date{font-size:13px;color:var(--muted);}
+.head-sub{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;}
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);}
+.sec-note{font-size:11px;color:var(--muted);}
+
+/* 뉴스 */
+.field{margin-bottom:11px;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;}
+.t-pol{color:#d21c1c;background:rgba(210,28,28,.12);}
+.t-eco{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-wor{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.t-it{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.t-ind{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ind{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.s-fed{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.s-earn{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ipo{color:#0a7d33;background:rgba(10,125,51,.13);}
+.s-etc{color:var(--muted);background:var(--bg);}
+.heads{margin-top:5px;font-size:13.5px;line-height:1.85;}
+
+/* 키워드 (설명은 키워드 아래 줄바꿈) */
+.kw{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.kw-n{font-size:13px;font-weight:600;color:var(--sub);width:13px;flex-shrink:0;}
+.kw-t{font-size:14px;font-weight:600;}
+.kw-d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* 미국시장 */
+.sum{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.5;text-align:justify;text-justify:inter-ideograph;}
+.cmt{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55;text-align:justify;text-justify:inter-ideograph;}
+.divide{border-top:0.5px solid var(--border);margin:11px 0;}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.idx{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.idx-name{font-size:12px;color:var(--sub);margin-bottom:3px;}
+.idx-val{font-size:17px;font-weight:600;}
+.idx-chg{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap;}
+.up{color:var(--up);} .down{color:var(--down);}
+.nf{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:10px;background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.nf-name{font-size:12px;color:var(--sub);}
+.nf-r{display:flex;align-items:baseline;gap:8px;white-space:nowrap;}
+.nf-val{font-size:17px;font-weight:600;}
+.nf-chg{font-size:12px;font-weight:600;}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.chip{font-size:11px;text-align:center;background:var(--bg);border:0.5px solid var(--border);padding:4px 4px 5px;border-radius:12px;line-height:1.3;}
+.chip .cn{display:block;font-size:10px;color:var(--muted);}
+.chip .cv{display:block;white-space:nowrap;font-weight:600;}
+.chip .cd{font-weight:400;font-size:10.5px;}
+.t-strong{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-weak{color:#d21c1c;background:rgba(210,28,28,.12);}
+.sector-names{margin-top:5px;font-size:13.5px;line-height:1.6;}
+.sector-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.mv{margin-bottom:9px;}
+.mv-h{display:flex;align-items:baseline;gap:8px;}
+.mv-n{font-size:14px;font-weight:600;}
+.mv-p{font-size:13px;font-weight:600;}
+.ah-p{font-size:12.5px;font-weight:600;}
+.mv-t{font-size:11px;color:var(--muted);white-space:nowrap;}
+.mv-r{font-size:12px;color:var(--sub);line-height:1.5;}
+.sched{font-size:12.5px;color:var(--sub);line-height:1.75;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:2px 8px 6px 0;border-bottom:0.5px solid var(--border);}
+.tbl td{padding:7px 8px 7px 0;border-bottom:0.5px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{font-weight:600;}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;}
+@media (max-width:430px){
+  .wrap{padding:16px 12px 20px;}
+  .heads{font-size:13px;}
+  .idx-val{font-size:15px;}
+  .idx-chg{font-size:10.5px;}
+  .nf{gap:32px;} .nf-val{font-size:15px;} .nf-chg{font-size:10.5px;}
+  .tbl{font-size:11px;}
+  .tbl td{padding:6px 6px 6px 0;}
+  .mv-r{font-size:11.5px;}
+  .cmt{font-size:12px;}
+  .sum{font-size:13px;}
+  .sched{font-size:12px;}
+  .kw-d{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="head-row">
+      <span class="head-title">경제 브리핑</span>
+      <span class="head-date">2026.12.22 (화)</span>
+    </div>
+    <p class="head-sub">전일 15:20 ~ 당일 06:30 자료를 바탕으로 제작되었습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">주요 뉴스</span></div>
+    <div class="field"><span class="tag t-pol">정치</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122139711">이 대통령, 김규하 합참의장 임명 재가</a><br>
+        · <a href="https://www.hankyung.com/article/2026122139597">최민희 당원권 2년 정지 확정…가처분 예고</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136381">여·정, '선택적 모병제' 검토…월 400만원</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136041">리얼미터, 이 대통령 지지율 여전히 20%대</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-eco">경제</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122136251">12월 수출 789억달러…월간 역대 최대</a><br>
+        · <a href="https://www.hankyung.com/article/202612212976i">금감원장 "내년에도 가계대출 총량규제 유효"</a><br>
+        · <a href="https://www.hankyung.com/article/2026122137021">금감원장 "주식 장기투자 세제혜택 검토"</a><br>
+        · <a href="https://www.hankyung.com/article/2026122135771">회사채 이어 CP 금리까지 치솟아</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136391">국세청, 역외탈세 조사…법인 35곳·개인 11명</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-wor">세계</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122240977">김정은 "핵무력 강화 견지…현상변경 거부"</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136341">미 의회, 국방수권법 연내 처리 불발</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136991">소프트뱅크 부도위험 17년 만에 최고</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136771">오픈AI 현금 소진 가속…월가 대출 조건 강화</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-it">IT</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/202612212290g">네이버, 새벽배송 승부수…쿠팡에 도전장</a><br>
+        · <a href="https://www.hankyung.com/article/2026122120361">카카오·티맵, AI 스마트글라스 진출</a><br>
+        · <a href="https://www.hankyung.com/article/2026122120431">리벨리온, NPU로 공공 AI 시장 공략</a><br>
+        · <a href="https://www.hankyung.com/article/2026122120281">오픈AI, 국방 선회…한국 화이트해커 양성</a>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-ind">산업</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/202612212703i">삼성, HBM4E용 D램 월 16만장 확충</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136701">미 반도체 수출통제법 상원 통과…K소부장 비상</a><br>
+        · <a href="https://www.hankyung.com/article/2026122139841">중국, 갈륨 3년 반 만에 대미 수출 재개</a><br>
+        · <a href="https://www.hankyung.com/article/2026122137011">'K배터리' 줄도산 공포…CB 상환 압박</a><br>
+        · <a href="https://www.hankyung.com/article/2026122136831">LS전선, 미 희토류 영구자석 공장 내년 착공</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">핫한 키워드 Top 3</span></div>
+    <div class="kw"><span class="kw-n">1</span><div><div class="kw-t">삼성 HBM 증산</div><div class="kw-d">HBM4E용 D램 월 16만장 증설·20조원대 투자 보도<br>"메모리 수요 여전히 강하다" — AI 불확실성에도 총공세</div></div></div>
+    <div class="kw"><span class="kw-n">2</span><div><div class="kw-t">미 반도체 수출통제법</div><div class="kw-d">상원 만장일치 통과 뒤 하원도 가결, 서명만 남아<br>동맹 장비까지 규제 확대 땐 K소부장 직격</div></div></div>
+    <div class="kw" style="margin-bottom:0;"><span class="kw-n">3</span><div><div class="kw-t">K배터리 줄도산 공포</div><div class="kw-d">중국 저가 공세에 전환사채 상환 압박까지 겹쳐<br>정부는 석화·철강과 달리 2차전지엔 미온적</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">미국 시장</span><span class="sec-note">12/21(월) 마감</span></div>
+    <p class="sum">기술주 4거래일 연속 상승에 다우 5만 턱밑 — 반도체만 수출통제법에 역주행.</p>
+    <p class="cmt">S&amp;P 500이 나흘 연속 올라 2025년 4월 이후 최장 상승 기록을 세웠다. 업종별로는 커뮤니케이션서비스 +1.1%·에너지 +0.8%·산업재 +0.5%가 끌었고, 알파벳이 신형 제미나이 헬륨의 제3자 벤치마크 결과에 2.7% 올라 지수 상승을 주도했다. 주간으로 나스닥 +5.5%·S&amp;P +3.3%로, 다우와 나스닥은 연간 수익률이 마이너스로 내려갔던 낙폭을 되돌렸다.<br><br>반면 필라델피아 반도체 지수는 홀로 0.67% 내렸다. 상원이 AI 오버워치법·칩 시큐리티법·MATCH법을 묶은 수출통제 패키지를 만장일치로 통과시킨 데 이어 같은 날 하원도 가결해 대통령 서명만 남겼기 때문이다. 법안이 동맹국 장비업체(ASML·일본 업체)까지 규제 동참을 압박하는 구조라 장비주가 직격탄을 맞아 어플라이드머티어리얼즈 −3.20%·램리서치 −3.07%로 밀렸다.<br><br>금리는 다시 부담 요인이다. 미 10년물이 5.010%로 5% 선을 재돌파했고, 연준이 12월 9일 0.25%p 인상 뒤 내년 추가 인상을 시사하면서 1월 인상 확률이 85%(CME 페드워치)로 올라섰다. 이날은 발표된 지표도 연준 인사 일정도 없었던 만큼, 23일 나오는 11월 PCE(헤드라인 전년비 3.7% 예상)가 이번 주 방향을 가른다.<br><br>자동차는 골드만삭스가 2027년 업계 영업이익이 20% 늘어난다며 도요타를 최선호주, GM을 선호주로 제시하자 업종 전체가 들썩였다. GM은 같은 날 나스닥100 편입이 발효되며 수급까지 겹쳤다. 반대편에서는 필수소비재가 2.1% 밀려 타깃·클로락스가 동반 하락했고, 비트코인은 3.45% 떨어진 4만4,807달러로 2년 연속 연간 하락이 유력해졌다.</p>
+
+    <div class="divide"></div>
+    <div class="idx-grid">
+      <div class="idx"><div class="idx-name">다우</div><div class="idx-val">49,799.83</div><div class="idx-chg up">▲ +225.20 (+0.45%)</div></div>
+      <div class="idx"><div class="idx-name">나스닥</div><div class="idx-val">25,017.28</div><div class="idx-chg up">▲ +129.10 (+0.52%)</div></div>
+      <div class="idx"><div class="idx-name">S&amp;P 500</div><div class="idx-val">7,349.16</div><div class="idx-chg up">▲ +47.83 (+0.66%)</div></div>
+      <div class="idx"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">10,125.62</div><div class="idx-chg down">▼ −68.79 (−0.67%)</div></div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">시장 지표</div>
+    <div class="chips">
+      <span class="chip"><span class="cn">美10년물</span><span class="cv">5.010% <span class="cd up">+0.62%</span></span></span><span class="chip"><span class="cn">달러인덱스</span><span class="cv">106.20 <span class="cd down">−0.09%</span></span></span><span class="chip"><span class="cn">원/달러</span><span class="cv">1,333.4 <span class="cd down">−0.40%</span></span></span>
+      <span class="chip"><span class="cn">WTI</span><span class="cv">$81.79 <span class="cd up">+0.66%</span></span></span><span class="chip"><span class="cn">BTC</span><span class="cv">$44,807 <span class="cd down">−3.45%</span></span></span><span class="chip"><span class="cn">금</span><span class="cv">$3,636.2 <span class="cd down">−1.13%</span></span></span>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">섹터</div>
+    <div class="field"><span class="tag t-strong">강세</span>
+      <div class="sector-names">자동차&nbsp;<span class="up">+5.4%</span></div>
+      <div class="sector-note">골드만, 2027년 업계 영업이익 +20% 전망</div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-weak">약세</span>
+      <div class="sector-names">뚜렷한 업종 없음</div>
+      <div class="sector-note">지수 대비 초과·방향일치 조건을 채운 업종 없음</div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급등</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">AST스페이스모바일 (ASTS)</span><span class="mv-t">우주</span><span class="mv-p up">+16.75%</span></div><div class="mv-r">AT&amp;T·T모바일·버라이즌 3사 합작사의<br>단말 직접연결 위성 주사업자로 선정</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">코스타그룹 (CSGP)</span><span class="mv-t">리츠</span><span class="mv-p up">+8.77%</span></div><div class="mv-r">자체 보고서 '2027년 미 멀티패밀리 회복 지속' 공개<br>(21일 오전 10시 ET) — 임대시장 반등 기대</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">로블록스 (RBLX)</span><span class="mv-t">미디어</span><span class="mv-p up">+8.67%</span></div><div class="mv-r">오펜하이머, 목표가 55→84달러 상향·'아웃퍼폼' 유지<br>12월 2주 일평균 동시접속자 11월 대비 +24%</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">제너럴모터스 (GM)</span><span class="mv-t">자동차</span><span class="mv-p up">+7.44%</span></div><div class="mv-r">나스닥100 편입, 21일 개장 전 발효<br>골드만삭스 글로벌 자동차 선호주 선정</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">비스트라 (VST)</span><span class="mv-t">전력설비</span><span class="mv-p up">+6.46%</span></div><div class="mv-r">아마존과 20년 원전 전력공급 계약 체결 공시<br>비버밸리 1,872MW · X-에너지 12기 SMR 타당성 조사</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">도요타자동차 (TM)</span><span class="mv-t">자동차</span><span class="mv-p up">+5.48%</span></div><div class="mv-r">골드만삭스 글로벌 자동차 최선호주로 제시</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">코인베이스 (COIN)</span><span class="mv-t">가상자산</span><span class="mv-p up">+3.37%</span></div><div class="mv-r">암스트롱 CEO 규제 관련 공개 글 + 웨드부시 긍정 평가<br>비트코인 −3.45% 하락에도 역행</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">알파벳 (GOOGL)</span><span class="mv-t">광고·소셜</span><span class="mv-p up">+2.72%</span></div><div class="mv-r">제미나이 헬륨, 제3자 지능지수 평가서 경쟁 최상위<br>모델과 동급 — 과제당 비용은 약 3분의 1</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">그 외 자동차 동반 상승</span></div><div class="mv-r">리비안&nbsp;<span class="up">+10.26%</span> · 포드&nbsp;<span class="up">+5.40%</span> · 리오토&nbsp;<span class="up">+4.79%</span> · 혼다자동차&nbsp;<span class="up">+4.45%</span><br>골드만 2027년 업계 영업이익 +20% 전망에 업종 동반 — 리비안은 우버 2차 자율주행 마일스톤 달성(15일 공시, 2.5억달러 출자 확정) 효과가 이어졌다</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급락</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">타깃 (TGT)</span><span class="mv-t">소매</span><span class="mv-p down">−4.58%</span></div><div class="mv-r">골드만삭스 투자의견 '매도' 하향·목표가 138달러<br>필수소비재 업종(XLP) −2.1% 동반 약세</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">앤트로픽 (ANT)</span><span class="mv-p down">−4.24%</span></div><div class="mv-r">나스닥100 편입 발효 첫 거래일에 매물 출회<br>직전 6거래일 +30% 급등 · IPO 공모가 대비 +67% 유지</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">SK하이닉스 ADR (SKHY)</span><span class="mv-p down">−0.67%</span></div><div class="mv-r">20시 +0.17% → 미장 종가 −0.67% · 한국장 마감 후 −0.84%</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">발표된 지표</div>
+    <div class="sched">· 당일 발표된 주요 지표 없음</div>
+
+    <div class="divide"></div>
+    <div class="lbl">미국장 주요 일정 (한국시간)</div>
+    <table class="tbl" style="margin-bottom:8px;">
+      <tr><th>구분</th><th>내용</th><th>일시</th></tr>
+      <tr><td><span class="tag s-earn">실적</span></td><td>페이첵스 (PAYX) — 고용 가늠자</td><td>오늘(12/22) 22:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>PCE 물가지수 (11월)</td><td>12/23 (수) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>GDP 확정치 (3분기)</td><td>12/23 (수) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>신규 실업수당청구</td><td>12/24 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>미 증시 조기 폐장 (13:00 ET)</td><td>12/25 (금) 03:00</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>미 증시 성탄절 휴장</td><td>12/25 (금)</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>FOMC 의사록 (12월 회의)</td><td>12/31 (목) 04:00</td></tr>
+    </table>
+    <div class="sched">
+      · 신규 실업수당청구: 성탄 연휴로 23일(현지)로 앞당겨질 수 있음 — 캘린더 2소스 불일치<br>
+      · AI 칩 수출통제 3법: 상·하원 통과, 대통령 서명 일정 미정<br>
+      · IPO: 금주 대형 IPO 없음<br>
+      · 나스닥 캘린더 API 장애로 일정·실적은 웹 2소스로 보완
+    </div>
+  </div>
+
+  <div class="foot">경제 브리핑 · 매일 오전 7시</div>
+</div>
+</body>
+</html>
