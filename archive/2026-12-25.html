@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제 브리핑</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1a1a19; --sub:#63625d; --muted:#9a9992;
+  --border:#e6e5e1; --up:#0a7d33; --down:#d21c1c; --accent:#2f6fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181817; --card:#242422; --text:#f0efec; --sub:#a7a6a0; --muted:#77766f;
+    --border:#38372f; --up:#3fb950; --down:#f5564a; --accent:#5a9bf0; }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 24px;}
+a{color:inherit;text-decoration:none;}
+
+.head{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;}
+.head-title{font-size:20px;font-weight:600;}
+.head-date{font-size:13px;color:var(--muted);}
+.head-sub{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;}
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);}
+.sec-note{font-size:11px;color:var(--muted);}
+
+/* 뉴스 */
+.field{margin-bottom:11px;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;}
+.t-pol{color:#d21c1c;background:rgba(210,28,28,.12);}
+.t-eco{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-wor{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.t-it{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.t-ind{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ind{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.s-fed{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.s-earn{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ipo{color:#0a7d33;background:rgba(10,125,51,.13);}
+.s-etc{color:var(--muted);background:var(--bg);}
+.heads{margin-top:5px;font-size:13.5px;line-height:1.85;}
+
+/* 키워드 (설명은 키워드 아래 줄바꿈) */
+.kw{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.kw-n{font-size:13px;font-weight:600;color:var(--sub);width:13px;flex-shrink:0;}
+.kw-t{font-size:14px;font-weight:600;}
+.kw-d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* 미국시장 */
+.sum{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.5;text-align:justify;text-justify:inter-ideograph;}
+.cmt{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55;text-align:justify;text-justify:inter-ideograph;}
+.divide{border-top:0.5px solid var(--border);margin:11px 0;}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.idx{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.idx-name{font-size:12px;color:var(--sub);margin-bottom:3px;}
+.idx-val{font-size:17px;font-weight:600;}
+.idx-chg{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap;}
+.up{color:var(--up);} .down{color:var(--down);}
+/* 코스피200 야간선물 — 지수 2×2 아래 한 줄(2026-11-23 사용자 확정 디자인) */
+.nf{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:10px;background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.nf-name{font-size:12px;color:var(--sub);}
+.nf-r{display:flex;align-items:baseline;gap:8px;white-space:nowrap;}
+.nf-val{font-size:17px;font-weight:600;}
+.nf-chg{font-size:12px;font-weight:600;}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.chip{font-size:11px;text-align:center;background:var(--bg);border:0.5px solid var(--border);padding:4px 4px 5px;border-radius:12px;line-height:1.3;}
+.chip .cn{display:block;font-size:10px;color:var(--muted);}
+.chip .cv{display:block;white-space:nowrap;font-weight:600;}
+.chip .cd{font-weight:400;font-size:10.5px;}
+.t-strong{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-weak{color:#d21c1c;background:rgba(210,28,28,.12);}
+.sector-names{margin-top:5px;font-size:13.5px;line-height:1.6;}
+.sector-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.mv{margin-bottom:9px;}
+.mv-h{display:flex;align-items:baseline;gap:8px;}
+.mv-n{font-size:14px;font-weight:600;}
+.mv-p{font-size:13px;font-weight:600;}
+.ah-p{font-size:12.5px;font-weight:600;}
+.mv-t{font-size:11px;color:var(--muted);white-space:nowrap;}
+.mv-r{font-size:12px;color:var(--sub);line-height:1.5;}
+.sched{font-size:12.5px;color:var(--sub);line-height:1.75;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:2px 8px 6px 0;border-bottom:0.5px solid var(--border);}
+.tbl td{padding:7px 8px 7px 0;border-bottom:0.5px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{font-weight:600;}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;}
+@media (max-width:430px){
+  .wrap{padding:16px 12px 20px;}
+  .heads{font-size:13px;}
+  .idx-val{font-size:15px;}
+  .idx-chg{font-size:10.5px;}
+  .nf{gap:32px;} .nf-val{font-size:15px;} .nf-chg{font-size:10.5px;}
+  .tbl{font-size:11px;}
+  .tbl td{padding:6px 6px 6px 0;}
+  .mv-r{font-size:11.5px;}
+  .cmt{font-size:12px;}
+  .sum{font-size:13px;}
+  .sched{font-size:12px;}
+  .kw-d{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="head-row">
+      <span class="head-title">경제 브리핑</span>
+      <span class="head-date">2026.12.25 (금)</span>
+    </div>
+    <p class="head-sub">전일 15:20 ~ 당일 06:30 자료를 바탕으로 제작되었습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">주요 뉴스</span></div>
+    <div class="field"><span class="tag t-pol">정치</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122413271">李대통령, 극비 對美 현안회의…'마러라고 청구서' 대응</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413281">與 "탄핵 철회 선 넘어" 입단속…野 "대학생 열망 잇자"</a><br>
+        · <a href="https://www.hankyung.com/article/2026122416027">대학생 이어 청소년도…27일 '曺 탄핵 반대' 교복행진</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414191">李대통령 "한은 독립성, 소재지로 결정되지 않아"</a><br>
+        · <a href="https://www.hankyung.com/article/202612240727i">제주 1곳·경남 6곳…공공기관 지방이전에 여당도 반발</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-eco">경제</span>
+      <div class="heads">
+        · <a href="https://www.etnews.com/20261224000191">코스피 0.4% 상승 마감…기관 1.6조원 순매수</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414211">"1000만원도 버거워"…개인사업자 연체율 역대 최고</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414251">골드만삭스, 티맵모빌리티 인수 본계약 체결</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414301">3분기 정유사 '최고가격 손실보전' 1조원 확정</a><br>
+        · <a href="https://www.etnews.com/20261224000184">최태원, 노소영에 재산분할금 9440억원 전액 지급</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-wor">세계</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122413521">美·中 무역휴전 6개월 연장</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413651">"최첨단 칩 빼곤 팔자"…中 달래는 트럼프</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413261">美, 동맹국 기술이전 규제 완화…K방산 빗장 풀렸다</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413631">중동 종전 뒤 원유 쏟아진다…월가 "내년 말 75달러"</a><br>
+        · <a href="https://www.hankyung.com/article/202612241019i">스페이스X, 내년 엔비디아 칩 2500억달러어치 산다</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-it">IT</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122414271">[단독] 카카오 손뗄 때…네이버, 헬스케어 공격 앞으로</a><br>
+        · <a href="https://www.hankyung.com/article/202612241528i">몇 달 걸리던 해킹이 3시간에…AI가 키운 사이버범죄</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413401">대출모집인 조회 시스템 해킹…5만9000명 정보 유출</a><br>
+        · <a href="https://www.hankyung.com/article/2026122416117">서울대병원 환자 정보 유출…결제 위탁업체 해킹 여파</a><br>
+        · <a href="https://www.hankyung.com/article/2026122413961">韓 과학기술 이끌 17人…'국가과학자' 14년 만에 부활</a>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-ind">산업</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122412971">AI 생태계 키운다…SK하이닉스, 13조 출자</a><br>
+        · <a href="https://www.hankyung.com/article/2026122412861">삼성전자, 레조낙과 맞손…韓·日 차세대 반도체 동맹</a><br>
+        · <a href="https://www.hankyung.com/article/2026122412871">D램 현물가 이달 16% 뚝…수요 위축에 재고 급증</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414231">HD한국조선 "올해 수주 242억달러…목표 초과 달성"</a><br>
+        · <a href="https://www.hankyung.com/article/2026122414241">LIG D&amp;A, 방위사업청서 총 3200억원 계약 수주</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">핫한 키워드 Top 3</span></div>
+    <div class="kw"><span class="kw-n">1</span><div><div class="kw-t">美·中 무역휴전 6개월 연장</div><div class="kw-d">양국이 SNS로 관세 휴전 연장을 공지.<br>크리스마스이브 뉴욕증시 상승의 직접 재료가 됐다.</div></div></div>
+    <div class="kw"><span class="kw-n">2</span><div><div class="kw-t">조희대 대법원장 탄핵 규탄</div><div class="kw-d">대학생 집회에 청소년도 합류, 27일 교복행진 예고.<br>국민의힘은 탄핵소추 취소 결의안을 제출했다.</div></div></div>
+    <div class="kw" style="margin-bottom:0;"><span class="kw-n">3</span><div><div class="kw-t">D램 현물가 급락</div><div class="kw-d">12월 들어 16% 하락, 수요 위축에 재고 급증.<br>삼성전자·SK하이닉스 실적 눈높이 조정 우려.</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">미국 시장</span><span class="sec-note">12/24 조기 마감(13시 ET) · 오늘 12/25 성탄절 휴장</span></div>
+    <p class="sum">미·중 무역휴전 6개월 연장에 3대 지수 동반 상승 — 반도체만 수출통제법 서명 시사에 역주행.</p>
+    <p class="cmt">크리스마스이브 단축장(13시 ET 조기 마감)에서 다우가 432.69포인트(0.86%) 올라 50,539.15로 마쳤다. 미국과 중국이 관세 휴전을 6개월 더 연장하기로 하면서 연말 위험자산 선호가 살아났고, S&amp;P 500은 11월 13일 이후 가장 높은 종가를 기록했다.<br><br>반도체는 홀로 역주행했다. 의회가 21일 만장일치로 통과시킨 AI 칩 수출통제 법안(수출통제현대화법 — 첨단 AI 칩의 대중 수출 제한·칩 위치추적 의무화·원격 클라우드 접근 제한)을 두고 트럼프 대통령이 장 후반 NBC에 "문제가 많지만 거부권은 행사하지 않겠다"며 서명 의사를 밝히자, 장 초반 올랐던 칩주가 상승분을 반납했다. 필라델피아 반도체 지수는 0.90% 내렸고 AMD −1.3%, 어플라이드머티리얼즈·ASML −1.5%, 램리서치 −1.2%로 장비주 낙폭이 컸다. 24일 발표된 미국 경제지표는 없었다(신규 실업수당청구는 성탄 연휴로 23일 앞당겨 발표).<br><br>비트코인은 3.11% 오른 48,463달러로 반등했다. 22일 앤트로픽이 자사 모델 '클로드'의 비트코인 양자내성 암호 전환 검토 메모를 공개한 뒤 양자컴퓨팅 위협 우려가 누그러졌고, 트럼프 대통령이 이란 추가 공습 계획이 없다고 밝히며 WTI가 0.44% 내린 것도 위험선호를 거들었다. 달러인덱스는 0.29% 하락했다.</p>
+
+    <div class="divide"></div>
+    <div class="idx-grid">
+      <div class="idx"><div class="idx-name">다우</div><div class="idx-val">50,539.15</div><div class="idx-chg up">▲ +432.69 (+0.86%)</div></div>
+      <div class="idx"><div class="idx-name">나스닥</div><div class="idx-val">25,187.15</div><div class="idx-chg up">▲ +158.19 (+0.63%)</div></div>
+      <div class="idx"><div class="idx-name">S&amp;P 500</div><div class="idx-val">7,430.93</div><div class="idx-chg up">▲ +52.49 (+0.71%)</div></div>
+      <div class="idx"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">9,743.25</div><div class="idx-chg down">▼ −88.02 (−0.90%)</div></div>
+    </div>
+    <div class="nf"><span class="nf-name">코스피200 야간선물</span><span class="nf-r"><span class="nf-val">795.00</span><span class="nf-chg down">▼ −0.22%</span></span></div>
+
+    <div class="divide"></div>
+    <div class="lbl">시장 지표</div>
+    <div class="chips">
+      <span class="chip"><span class="cn">美10년물</span><span class="cv">5.028% <span class="cd up">+0.00%</span></span></span><span class="chip"><span class="cn">달러인덱스</span><span class="cv">106.06 <span class="cd down">−0.29%</span></span></span><span class="chip"><span class="cn">원/달러</span><span class="cv">1,332.9 <span class="cd down">−0.25%</span></span></span>
+      <span class="chip"><span class="cn">WTI</span><span class="cv">$80.93 <span class="cd down">−0.44%</span></span></span><span class="chip"><span class="cn">BTC</span><span class="cv">$48,463 <span class="cd up">+3.11%</span></span></span><span class="chip"><span class="cn">금</span><span class="cv">$3,646.7 <span class="cd up">+0.78%</span></span></span>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">섹터</div>
+    <div class="field"><span class="tag t-strong">강세</span>
+      <div class="sector-names">뚜렷한 업종 없음</div>
+      <div class="sector-note">지수 대비 초과·방향일치 조건 충족 업종 없음</div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-weak">약세</span>
+      <div class="sector-names">뚜렷한 업종 없음</div>
+      <div class="sector-note">반도체 약세는 필라델피아 지수(−0.90%)로 확인</div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급등</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">이오스에너지 (EOSE)</span><span class="mv-t">재생에너지</span><span class="mv-p up">+17.01%</span></div><div class="mv-r">22일 공시한 45X 생산세액공제 매각 계약(최대 1억6500만달러·순현금 1억3500만~1억4850만달러)<br>제프리스가 "유동성 우려 해소" 평가 — 첫 회차 2700만달러 수령</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">스트래티지 (MSTR)</span><span class="mv-t">가상자산</span><span class="mv-p up">+7.31%</span></div><div class="mv-r">21일 8-K — 비트코인 1,500개 추가 매수(6830만달러), 보유 85만5000개<br>STRC 우선주 3억2830만달러 자사주 매입 병행</div></div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">제너랙 (GNRC)</span><span class="mv-t">전력설비</span><span class="mv-p up">+6.41%</span></div><div class="mv-r">美 에너지부 외국산 전력기기 규제안 — 전면 금지 아닌 건별 심사(29일 관보 게재·의견수렴 60일)<br>파이퍼샌들러·제프리스 "우려보다 완화" — S&amp;P 500 상승률 1위</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급락</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">SK하이닉스 ADR (SKHY)</span><span class="mv-p down">−2.40%</span></div><div class="mv-r">20시 −1.35% → 미장 종가 −2.40% · 한국장 마감 후 −1.07%<br>트럼프 AI 칩 수출통제법 서명 시사 · D램 현물가 이달 16% 하락</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">발표된 지표</div>
+    <div class="sched">· 당일 발표된 주요 지표 없음</div>
+
+    <div class="divide"></div>
+    <div class="lbl">미국장 주요 일정 (한국시간)</div>
+    <table class="tbl" style="margin-bottom:8px;">
+      <tr><th>구분</th><th>내용</th><th>일시</th></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>美 2년물 국채입찰 — 690억달러</td><td>12/29 (화) 03:00</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>美 5년물 국채입찰 — 700억달러</td><td>12/29 (화) 03:00</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>美 7년물 국채입찰 — 440억달러</td><td>12/30 (수) 03:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>시카고 PMI (12월)</td><td>12/30 (수) 23:45</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>중국 제조업 PMI (12월, 국가통계국)</td><td>12/31 (목) 10:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>신규 실업수당청구 (12/26 주)</td><td>12/31 (목) 22:30</td></tr>
+    </table>
+    <div class="sched">
+      · 오늘 12/25 성탄절 미국 증시 휴장 — 거래는 12/28(월) 재개, 1/1(금) 신정 휴장<br>
+      · 신규 실업수당청구: 성탄 연휴로 12/23 앞당겨 발표(18만1000건, 예상 19만건)<br>
+      · AI 칩 수출통제법(수출통제현대화법): 의회 통과 후 대통령 서명 대기 — 트럼프 "거부권 행사 안 한다" (예고)<br>
+      · 이번 주 실적·IPO: 대상 없음 — 어닝시즌은 1월 중순 대형은행부터 개막(예고)
+    </div>
+  </div>
+
+  <div class="foot">경제 브리핑 · 매일 오전 7시</div>
+</div>
+</body>
+</html>
