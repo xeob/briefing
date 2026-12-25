@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제 브리핑</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1a1a19; --sub:#63625d; --muted:#9a9992;
+  --border:#e6e5e1; --up:#0a7d33; --down:#d21c1c; --accent:#2f6fd0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181817; --card:#242422; --text:#f0efec; --sub:#a7a6a0; --muted:#77766f;
+    --border:#38372f; --up:#3fb950; --down:#f5564a; --accent:#5a9bf0; }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;-webkit-text-size-adjust:100%;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 24px;}
+a{color:inherit;text-decoration:none;}
+
+.head{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;}
+.head-title{font-size:20px;font-weight:600;}
+.head-date{font-size:13px;color:var(--muted);}
+.head-sub{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;}
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);}
+.sec-note{font-size:11px;color:var(--muted);}
+
+/* 뉴스 */
+.field{margin-bottom:11px;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;}
+.t-pol{color:#d21c1c;background:rgba(210,28,28,.12);}
+.t-eco{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-wor{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.t-it{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.t-ind{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ind{color:#2f6fd0;background:rgba(47,111,208,.13);}
+.s-fed{color:#7a4fd0;background:rgba(122,79,208,.14);}
+.s-earn{color:#c1660f;background:rgba(193,102,15,.13);}
+.s-ipo{color:#0a7d33;background:rgba(10,125,51,.13);}
+.s-etc{color:var(--muted);background:var(--bg);}
+.heads{margin-top:5px;font-size:13.5px;line-height:1.85;}
+
+/* 키워드 (설명은 키워드 아래 줄바꿈) */
+.kw{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.kw-n{font-size:13px;font-weight:600;color:var(--sub);width:13px;flex-shrink:0;}
+.kw-t{font-size:14px;font-weight:600;}
+.kw-d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+
+/* 미국시장 */
+.sum{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.5;text-align:justify;text-justify:inter-ideograph;}
+.cmt{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55;text-align:justify;text-justify:inter-ideograph;}
+.divide{border-top:0.5px solid var(--border);margin:11px 0;}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.idx{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.idx-name{font-size:12px;color:var(--sub);margin-bottom:3px;}
+.idx-val{font-size:17px;font-weight:600;}
+.idx-chg{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap;}
+.up{color:var(--up);} .down{color:var(--down);}
+.nf{display:flex;align-items:baseline;justify-content:center;gap:44px;margin-top:10px;background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;}
+.nf-name{font-size:12px;color:var(--sub);}
+.nf-r{display:flex;align-items:baseline;gap:8px;white-space:nowrap;}
+.nf-val{font-size:17px;font-weight:600;}
+.nf-chg{font-size:12px;font-weight:600;}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.chip{font-size:11px;text-align:center;background:var(--bg);border:0.5px solid var(--border);padding:4px 4px 5px;border-radius:12px;line-height:1.3;}
+.chip .cn{display:block;font-size:10px;color:var(--muted);}
+.chip .cv{display:block;white-space:nowrap;font-weight:600;}
+.chip .cd{font-weight:400;font-size:10.5px;}
+.t-strong{color:#0a7d33;background:rgba(10,125,51,.13);}
+.t-weak{color:#d21c1c;background:rgba(210,28,28,.12);}
+.sector-names{margin-top:5px;font-size:13.5px;line-height:1.6;}
+.sector-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.mv{margin-bottom:9px;}
+.mv-h{display:flex;align-items:baseline;gap:8px;}
+.mv-n{font-size:14px;font-weight:600;}
+.mv-p{font-size:13px;font-weight:600;}
+.ah-p{font-size:12.5px;font-weight:600;}
+.mv-t{font-size:11px;color:var(--muted);white-space:nowrap;}
+.mv-r{font-size:12px;color:var(--sub);line-height:1.5;}
+.sched{font-size:12.5px;color:var(--sub);line-height:1.75;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:2px 8px 6px 0;border-bottom:0.5px solid var(--border);}
+.tbl td{padding:7px 8px 7px 0;border-bottom:0.5px solid var(--border);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl .num{font-weight:600;}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;}
+@media (max-width:430px){
+  .wrap{padding:16px 12px 20px;}
+  .heads{font-size:13px;}
+  .idx-val{font-size:15px;}
+  .idx-chg{font-size:10.5px;}
+  .nf{gap:32px;} .nf-val{font-size:15px;} .nf-chg{font-size:10.5px;}
+  .tbl{font-size:11px;}
+  .tbl td{padding:6px 6px 6px 0;}
+  .mv-r{font-size:11.5px;}
+  .cmt{font-size:12px;}
+  .sum{font-size:13px;}
+  .sched{font-size:12px;}
+  .kw-d{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="head-row">
+      <span class="head-title">경제 브리핑</span>
+      <span class="head-date">2026.12.26 (토)</span>
+    </div>
+    <p class="head-sub">전일 15:20 ~ 당일 06:30 자료를 바탕으로 제작되었습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">주요 뉴스</span></div>
+    <div class="field"><span class="tag t-pol">정치</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261225026051001">曺탄핵소추단, 헌재에 '주 2~3회 집중심리' 요청</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225042900001">국힘, 탄핵 반대 연휴 여론전…장동혁 도보투쟁</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225053700004">조작기소특검 '구인난' 현실화…지원자 부족</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225054300001">李대통령, 성탄 미사·예배 참석 "국민 화합 기원"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-eco">경제</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122523571">세종 이전 공식화에도 한은법 개정은 난항</a><br>
+        · <a href="https://www.hankyung.com/article/2026122518987">달러 강세 속 원화의 반전…유로·엔화보다 선방</a><br>
+        · <a href="https://www.hankyung.com/article/2026122523861">4대 금융 조직개편 화두는 포용금융·AI 보안</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261224147700017">신약개발 AI 시장 연 30% 성장…"韓에 기회"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-wor">세계</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261225049352089">中, 美 반도체법에 "단호히 반격" 거듭 경고</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261226003800071">"美 칩수출통제법, 中 AI 격차 2개월 더 벌린다"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261226001800072">美 성탄연휴 덮친 폭풍…항공 대란·폭설·정전</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225063300109">푸틴, 내년 28만6천명 징집령 서명</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225064651098">핀란드 "격추 비행체, 폭발물 실은 러 미사일"</a>
+      </div>
+    </div>
+    <div class="field"><span class="tag t-it">IT</span>
+      <div class="heads">
+        · <a href="https://www.yna.co.kr/view/AKR20261225038052002">관세청 세관신고 웹 해킹…86만명 유출 추정</a><br>
+        · <a href="https://zdnet.co.kr/view/?no=20261225205751">네이버클라우드 해킹…금융권 CSP 평가 실효성 논란</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261226001100071">미군, 對中 사이버전 역량 집중…제1도련선 방어</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225063000009">코딩하고 질투하고…오픈AI 에이전트들의 '결혼식'</a>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-ind">산업</span>
+      <div class="heads">
+        · <a href="https://www.hankyung.com/article/2026122523891">[단독] 삼성전기, 부산 MLCC 라인에 8000억 투입</a><br>
+        · <a href="https://www.hankyung.com/article/2026122523921">혼다, 이달 말 한국서 차량 판매 종료</a><br>
+        · <a href="https://www.hankyung.com/article/2026122523911">마이클 버리, 브로드컴 매수…"엔비디아 시대 저물 것"</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225047900054">진도 해역 화물선 2척 충돌…벙커C유 해상 누출</a><br>
+        · <a href="https://www.yna.co.kr/view/AKR20261225061500030">충북 청주·충주 구제역 추가…양성 151두</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">핫한 키워드 Top 3</span></div>
+    <div class="kw"><span class="kw-n">1</span><div><div class="kw-t">조희대 대법원장 탄핵</div><div class="kw-d">헌재 심리 일정 공방·국회 본회의 파행·대학가 규탄 총회가 연휴 내내 이어지며 포털 검색 1위권</div></div></div>
+    <div class="kw"><span class="kw-n">2</span><div><div class="kw-t">개인정보 유출</div><div class="kw-d">관세청 세관신고 웹 86만명 유출 추정에 네이버클라우드 관리자 정보 해킹까지 겹치며 급부상</div></div></div>
+    <div class="kw" style="margin-bottom:0;"><span class="kw-n">3</span><div><div class="kw-t">美 AI 칩 수출통제법</div><div class="kw-d">트럼프 서명 방침 발표에 중국이 "단호히 반격"을 예고, 국내 반도체주 영향에 관심 집중</div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span class="sec-title">미국 시장</span><span class="sec-note">12/25 휴장 · 수치는 직전 거래일 12/24 종가</span></div>
+    <p class="sum">미·중 무역휴전 6개월 연장에 3대 지수 동반 상승 — 칩 수출통제법 서명 방침에 반도체만 역행했다.</p>
+    <p class="cmt">성탄 전야 반일장(13시 ET 조기 마감)에서 다우·나스닥·S&amp;P 500이 모두 올랐다. 미국과 중국이 무역휴전을 6개월 연장해 2027년 7월 10일까지 늘리기로 하면서 관세·핵심광물 불확실성이 걷혔고, 메타·알파벳 등 메가캡이 지수를 끌어올렸다. 거래는 한산해 10억4천200만주(최근 20일 평균 18억6천만주)에 그쳤고, 뉴욕증권거래소 상승:하락 종목 비율은 3.97대 1, VIX는 장중 2개월여 만의 최저로 내려갔다.<br><br>반도체만 거꾸로 갔다. 의회가 21일 하원 331대 0으로 통과시킨 AI 칩 수출통제 패키지(블랙웰급 18개월 대중 수출 금지·칩보안법·MATCH법)를 두고 트럼프 대통령이 24일 "서명하겠다"고 밝히자, 중국 상무부의 "단호한 반격" 경고가 다시 부각됐다(서명 자체는 아직 이뤄지지 않았다). 필라델피아 반도체지수는 24일 0.90% 내려 주간으로는 4.4% 하락했고, 엔비디아 +0.7%·마벨 −2.4%로 종목별 등락이 엇갈렸다. SK하이닉스 ADR도 2.40% 떨어졌다.<br><br>금리 부담은 그대로 남았다. 23일 발표된 11월 근원 개인소비지출(PCE) 물가가 전년비 3.4%로 2023년 11월 이후 최고치를 찍었고, 3분기 국내총생산(GDP) 확정치는 4.3%, 신규 실업수당 청구는 18만1천건으로 4주 평균이 1969년 이후 가장 낮았다. 연준이 12월 9일 기준금리를 4.00~4.25%로 인상한 데 이어 1월 추가 인상 가능성이 선물시장에 반영돼 있고, 미 10년물 금리는 5.03%에 머물렀다.<br><br>업종별로는 에너지가 상승을 이끌고 경기소비재가 뒤처졌으며 유틸리티는 0.25% 내렸다. 11개 업종 가운데 커뮤니케이션서비스가 1.2%로 가장 강했다. 11월 813억달러를 조달해 사상 최대 규모로 상장한 앤트로픽은 2.7% 올라 상장 후 최고가를 새로 썼다.</p>
+
+    <div class="divide"></div>
+    <div class="idx-grid">
+      <div class="idx"><div class="idx-name">다우</div><div class="idx-val">50,539.15</div><div class="idx-chg up">▲ +432.69 (+0.86%)</div></div>
+      <div class="idx"><div class="idx-name">나스닥</div><div class="idx-val">25,187.15</div><div class="idx-chg up">▲ +158.19 (+0.63%)</div></div>
+      <div class="idx"><div class="idx-name">S&amp;P 500</div><div class="idx-val">7,430.93</div><div class="idx-chg up">▲ +52.49 (+0.71%)</div></div>
+      <div class="idx"><div class="idx-name">필라델피아 반도체</div><div class="idx-val">9,743.25</div><div class="idx-chg down">▼ −88.02 (−0.90%)</div></div>
+    </div>
+    <div class="nf"><span class="nf-name">코스피200 야간선물</span><span class="nf-r"><span class="nf-val">795.00</span><span class="nf-chg down">▼ −0.22%</span></span></div>
+
+    <div class="divide"></div>
+    <div class="lbl">시장 지표</div>
+    <div class="chips">
+      <span class="chip"><span class="cn">美10년물</span><span class="cv">5.028% <span class="cd up">+0.00%</span></span></span><span class="chip"><span class="cn">달러인덱스</span><span class="cv">106.06 <span class="cd down">−0.29%</span></span></span><span class="chip"><span class="cn">원/달러</span><span class="cv">1,332.8 <span class="cd down">−0.26%</span></span></span>
+      <span class="chip"><span class="cn">WTI</span><span class="cv">$80.93 <span class="cd down">−0.44%</span></span></span><span class="chip"><span class="cn">BTC</span><span class="cv">$49,762 <span class="cd up">+1.17%</span></span></span><span class="chip"><span class="cn">금</span><span class="cv">$3,646.7 <span class="cd up">+0.78%</span></span></span>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">섹터</div>
+    <div class="field"><span class="tag t-strong">강세</span>
+      <div class="sector-names">뚜렷한 업종 없음</div>
+      <div class="sector-note">반일장·거래량 10.4억주로 업종 쏠림 기준 미달</div>
+    </div>
+    <div class="field" style="margin-bottom:0;"><span class="tag t-weak">약세</span>
+      <div class="sector-names">뚜렷한 업종 없음</div>
+      <div class="sector-note">지수 대비 초과·방향일치 요건 충족 업종 없음</div>
+    </div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급등</div>
+    <div class="mv"><div class="mv-h"><span class="mv-n">이오스에너지 (EOSE)</span><span class="mv-t">재생에너지</span><span class="mv-p up">+17.01%</span></div><div class="mv-r">포춘 500 상장사와 45X 첨단제조 세액공제 1억5천만~1억6천500만달러 매각 확약(12/22 공시) — 순유입 최대 1억4천850만달러<br>제프리스 "유동성 우려 해소" 분석에 재평가</div></div>
+    <div class="mv" style="margin-bottom:0;"><div class="mv-h"><span class="mv-n">제네락 (GNRC)</span><span class="mv-t">전력설비</span><span class="mv-p up">+6.41%</span></div><div class="mv-r">에너지부, 8월 행정명령 따라 전력망 외국산 설비 심사 규칙안 공표(12/23)<br>파이퍼샌들러·제프리스 "우려보다 완만, 규제 부담 해소" — S&amp;P 500 상승률 1위</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">특징주 · 급락</div>
+    <div class="mv" style="margin-bottom:0;"><div class="mv-h"><span class="mv-n">SK하이닉스 ADR (SKHY)</span><span class="mv-p down">−2.40%</span></div><div class="mv-r">20시 −1.35% → 미장 종가 −2.40% · 한국장 마감 후 −1.07%</div></div>
+
+    <div class="divide"></div>
+    <div class="lbl">발표된 지표</div>
+    <div class="sched">· 당일 발표된 주요 지표 없음</div>
+
+    <div class="divide"></div>
+    <div class="lbl">미국장 주요 일정 (한국시간)</div>
+    <table class="tbl" style="margin-bottom:8px;">
+      <tr><th>구분</th><th>내용</th><th>일시</th></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>S&amp;P/케이스-실러 주택가격지수 (10월)</td><td>12/29 (화) 23:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>FHFA 주택가격지수 (10월)</td><td>12/29 (화) 23:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>시카고 PMI (12월)</td><td>12/30 (수) 23:45</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>12월 FOMC 의사록</td><td>12/31 (목) 04:00</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>신규 실업수당 청구 (12/26 주)</td><td>12/31 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-ind">지표</span></td><td>연속 실업수당 청구 (12/19 주)</td><td>12/31 (목) 22:30</td></tr>
+      <tr><td><span class="tag s-etc">기타</span></td><td>뉴욕증시 신년 휴장</td><td>1/1 (금)</td></tr>
+      <tr><td><span class="tag s-fed">연준</span></td><td>1월 FOMC — 추가 인상 여부 (예고)</td><td>1/28 (목) 04:00</td></tr>
+    </table>
+    <div class="sched">
+      · 11월 근원 PCE(전년비 3.4%)·3분기 GDP 확정(4.3%)·신규 실업수당(18만1천건)은 성탄 연휴로 하루 앞당겨 12/23 발표 완료<br>
+      · AI 칩 수출통제법: 트럼프 "서명하겠다"(12/24) — 서명 시점 미정, 기존 금지 유예는 1/10 만료<br>
+      · 1/1 휴장으로 다음 정규장은 1/4 (월)<br>
+      · 실적: 연말 휴지기 — 향후 7일 내 시총 $100B 이상·가늠자 실적 없음<br>
+      · IPO: 이번 주 대형 IPO 없음
+    </div>
+  </div>
+
+  <div class="foot">경제 브리핑 · 매일 오전 7시</div>
+</div>
+</body>
+</html>
