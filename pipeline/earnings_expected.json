@@ -1,30 +1,5 @@
 {
- "generated_kst": "2026-12-27 06:38",
+ "generated_kst": "2026-12-28 06:36",
  "note": "earnings.py가 매 실행 갱신하는 실적 예고 장부 — 손으로 고치지 말 것(publish.sh가 커밋)",
- "items": [
-  {
-   "date": "2026-12-17",
-   "symbol": "ACN",
-   "name_ko": "Accenture plc",
-   "cap_b": 152.8,
-   "tier": "대형주",
-   "eps_forecast": "$3.90"
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "MU",
-   "name_ko": "마이크론",
-   "cap_b": 841.9,
-   "tier": "반도체",
-   "eps_forecast": "$38.22"
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "NKE",
-   "name_ko": "나이키",
-   "cap_b": 50.2,
-   "tier": "가늠자",
-   "eps_forecast": "$0.36"
-  }
- ]
+ "items": []
 }
